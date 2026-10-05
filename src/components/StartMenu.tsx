@@ -27,19 +27,19 @@ export default function StartMenu({ open, onClose, onRestart }: Props) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 12, scale: 0.98 }}
           transition={{ duration: 0.16, ease: "easeOut" }}
-          className="fixed left-2 z-[5001] w-[min(320px,calc(100vw-16px))] overflow-auto rounded-xl border border-[#263756] bg-[#101a2e] text-[#e6eefc] shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
+          className="fixed left-2 z-[5001] w-[min(320px,calc(100vw-16px))] overflow-auto rounded-xl border border-[#4d2b5e] bg-[#12091a] text-[#e6eefc] shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
           style={{
             bottom: "calc(46px + env(safe-area-inset-bottom, 0px) + 8px)",
             maxHeight: "calc(100vh - 120px)",
           }}
         >
-          <div className="flex items-center gap-3 border-b border-[#22314f] p-4">
+          <div className="flex items-center gap-3 border-b border-[#3a1f4a] p-4">
             <div className="grid h-10 w-10 place-items-center rounded-[10px] bg-accent font-bold text-accentink">
               AA
             </div>
             <div>
               <div className="font-semibold">{PROFILE.name}</div>
-              <div className="text-xs text-[#8fa3c2]">
+              <div className="text-xs text-[#b79cc4]">
                 {PROFILE.role} · {PROFILE.city.split(",")[0]}
               </div>
             </div>
@@ -76,13 +76,13 @@ export default function StartMenu({ open, onClose, onRestart }: Props) {
             ))}
           </ul>
 
-          <div className="flex justify-end border-t border-[#22314f] p-2">
+          <div className="flex justify-end border-t border-[#3a1f4a] p-2">
             <button
               type="button"
               onClick={onRestart}
-              className="rounded-md border border-[#2b3b5a] px-3 py-1.5 text-xs text-[#8fa3c2] hover:border-accent hover:text-accent"
+              className="rounded-md border border-[#4d2b5e] px-3 py-1.5 text-xs text-[#b79cc4] hover:border-accent hover:text-accent"
             >
-              Restart
+              Resurrect
             </button>
           </div>
         </motion.nav>

@@ -36,14 +36,14 @@ export default function Effects() {
     const cols = Math.ceil(W / 16);
     const drops = Array.from({ length: cols }, () => Math.random() * -40);
     const bits = Array.from({ length: 160 }, () => ({
-      x: W / 2, y: H * 0.6, vx: (Math.random() - 0.5) * 16, vy: -Math.random() * 18 - 4,
-      c: ["#ffb347", "#38d996", "#7aa2ff", "#ff6b5e"][Math.floor(Math.random() * 4)], s: 4 + Math.random() * 6,
+      x: W / 2, y: H * 0.6, vx: (Math.random() - 0.5) * 16, vy: -Math.random() * 14 - 4,
+      c: ["🦇", "🎃", "👻", "🕷️"][Math.floor(Math.random() * 4)], s: 18 + Math.random() * 22,
     }));
     const tick = (t: number) => {
       if (t > end) { setMode(null); return; }
       if (mode === "matrix") {
         ctx.fillStyle = "rgba(5,10,8,0.12)"; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = "#38d996"; ctx.font = "15px monospace";
+        ctx.fillStyle = "#8dff4f"; ctx.font = "15px monospace";
         drops.forEach((y, k) => {
           ctx.fillText(String.fromCharCode(0x30a0 + Math.random() * 90), k * 16, y * 16);
           drops[k] = y * 16 > H && Math.random() > 0.97 ? 0 : y + 1;
@@ -51,8 +51,8 @@ export default function Effects() {
       } else {
         ctx.clearRect(0, 0, W, H);
         bits.forEach((b) => {
-          b.x += b.vx; b.y += b.vy; b.vy += 0.5; b.vx *= 0.99;
-          ctx.fillStyle = b.c; ctx.fillRect(b.x, b.y, b.s, b.s);
+          b.x += b.vx; b.y += b.vy; b.vy += 0.25; b.vx *= 0.99;
+          ctx.font = `${b.s}px serif`; ctx.fillText(b.c, b.x, b.y);
         });
       }
       raf = requestAnimationFrame(tick);

@@ -23,12 +23,12 @@ export default function SnakeApp() {
   const draw = useCallback(() => {
     const c = canvas.current?.getContext("2d");
     if (!c) return;
-    c.fillStyle = "#0a0f1a";
+    c.fillStyle = "#08040c";
     c.fillRect(0, 0, N * CELL, N * CELL);
-    c.fillStyle = "#ffb347";
+    c.fillStyle = "#ff7a1a";
     c.fillRect(g.current.food.x * CELL + 3, g.current.food.y * CELL + 3, CELL - 6, CELL - 6);
     g.current.snake.forEach((p, i) => {
-      c.fillStyle = i === 0 ? "#7dffc4" : "#38d996";
+      c.fillStyle = i === 0 ? "#d6ff8a" : "#8dff4f";
       c.fillRect(p.x * CELL + 1, p.y * CELL + 1, CELL - 2, CELL - 2);
     });
   }, []);
@@ -82,15 +82,15 @@ export default function SnakeApp() {
   };
 
   return (
-    <div ref={root} tabIndex={0} onKeyDown={onKey} className="flex h-full flex-col items-center gap-3 bg-[#0e1626] p-4 font-mono text-[13px] text-[#cfe0ff] outline-none">
+    <div ref={root} tabIndex={0} onKeyDown={onKey} className="flex h-full flex-col items-center gap-3 bg-[#0d0713] p-4 font-mono text-[13px] text-[#f0dcc4] outline-none">
       <div className="flex w-full max-w-[360px] justify-between">
         <span>score <b className="text-ok">{score}</b></span>
-        <span className="text-[#6f86ad]">best {best}</span>
+        <span className="text-[#a58bb4]">best {best}</span>
       </div>
       <div className="relative">
-        <canvas ref={canvas} width={N * CELL} height={N * CELL} className="rounded border border-[#2a3b5c]" />
+        <canvas ref={canvas} width={N * CELL} height={N * CELL} className="rounded border border-[#4d2b5e]" />
         {over && (
-          <button type="button" onClick={start} className="absolute inset-0 grid place-items-center bg-[#0a0f1a]/80 text-accent">
+          <button type="button" onClick={start} className="absolute inset-0 grid place-items-center bg-[#08040c]/80 text-accent">
             {score > 0 ? `game over · ${score} · play again` : "press space or tap to play"}
           </button>
         )}
@@ -98,11 +98,11 @@ export default function SnakeApp() {
       <div className="grid grid-cols-3 gap-1.5 sm:hidden">
         {[["", ""], ["up", "▲"], ["", ""], ["left", "◀"], ["down", "▼"], ["right", "▶"]].map(([d, l], i) =>
           d ? (
-            <button key={i} type="button" onClick={() => turn(d)} className="h-11 w-14 rounded border border-[#2a3b5c] bg-[#16233d]">{l}</button>
+            <button key={i} type="button" onClick={() => turn(d)} className="h-11 w-14 rounded border border-[#4d2b5e] bg-[#24122f]">{l}</button>
           ) : <span key={i} />
         )}
       </div>
-      <p className="hidden text-xs text-[#6f86ad] sm:block">arrow keys or WASD</p>
+      <p className="hidden text-xs text-[#a58bb4] sm:block">arrow keys or WASD</p>
     </div>
   );
 }

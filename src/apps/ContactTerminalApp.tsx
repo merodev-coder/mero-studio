@@ -20,6 +20,9 @@ const OPEN_MAP: Record<string, AppId> = {
   projects: "projects",
   cv: "cv",
   "cv.pdf": "cv",
+  batmobile: "batmobile",
+  "batmobile.exe": "batmobile",
+  "do_not_open.txt": "cursed",
   snake: "snake",
   "snake.exe": "snake",
 };
@@ -54,6 +57,11 @@ export default function ContactTerminalApp() {
         {PROFILE.email}
       </a>
     ),
+    linkedin: (
+      <a href={PROFILE.linkedin} target="_blank" rel="noopener" className="text-accent underline">
+        {PROFILE.linkedin}
+      </a>
+    ),
     github: (
       <a href={PROFILE.github} target="_blank" rel="noopener" className="text-accent underline">
         {PROFILE.github}
@@ -70,7 +78,7 @@ export default function ContactTerminalApp() {
   useEffect(() => {
     print(
       <>
-        <span className="text-ok">meroOS contact shell</span>
+        <span className="text-ok">meroOS contact shell</span> <span className="text-danger">(haunted)</span>
         <br />
         Type <b>help</b> to see what you can do, or just run <b>contact</b>.
       </>
@@ -80,6 +88,8 @@ export default function ContactTerminalApp() {
         Email &nbsp;&nbsp;{links.email}
         <br />
         GitHub &nbsp;{links.github}
+        <br />
+        LinkedIn {links.linkedin}
         <br />
         Phone &nbsp;&nbsp;{links.phone}
         <br />
@@ -98,7 +108,7 @@ export default function ContactTerminalApp() {
     if (trimmed) {
       print(
         <div className="flex gap-2">
-          <span className="text-ok">guest@mero:~$</span>
+          <span className="text-ok">guest@crypt:~$</span>
           <span>{trimmed}</span>
         </div>
       );
@@ -133,6 +143,8 @@ export default function ContactTerminalApp() {
             <br />
             &nbsp;&nbsp;fortune, coffee, matrix, confetti
             <br />
+            batmobile, linkedin, and a few things I won't list…
+            <br />
             &nbsp;&nbsp;clear&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clear the screen
           </>
         );
@@ -153,6 +165,8 @@ export default function ContactTerminalApp() {
             <br />
             GitHub &nbsp;{links.github}
             <br />
+            LinkedIn {links.linkedin}
+            <br />
             Phone &nbsp;&nbsp;{links.phone}
             <br />
             Based in {PROFILE.city}. Open to freelance work and full-time roles.
@@ -166,7 +180,7 @@ export default function ContactTerminalApp() {
         print(links.github);
         break;
       case "ls":
-        print("about-me.txt  experience.log  tech-stack.sys  Projects/  contact.sh  snake.exe  CV.pdf");
+        print(arg.includes("a") ? "about-me.txt  experience.log  tech-stack.sys  Projects/  contact.sh  snake.exe  batmobile.exe  CV.pdf  .grimoire  DO_NOT_OPEN.txt" : "about-me.txt  experience.log  tech-stack.sys  Projects/  contact.sh  snake.exe  batmobile.exe  CV.pdf");
         break;
       case "cv":
         print("Opening CV…");
@@ -191,7 +205,7 @@ export default function ContactTerminalApp() {
           <>
             <span className="text-accent">guest</span>@<span className="text-accent">meroOS</span>
             <br />
-            OS &nbsp;&nbsp;&nbsp;&nbsp;meroOS 1.0 (React + Three.js)
+            OS &nbsp;&nbsp;&nbsp;&nbsp;meroOS 1.0 (React + Three.js + dread)
             <br />
             Role &nbsp;&nbsp;{PROFILE.role}
             <br />
@@ -228,7 +242,38 @@ export default function ContactTerminalApp() {
         openWindow("snake");
         break;
       case "sudo":
-        print("Nice try. Permission denied, but I do like the confidence.");
+        print("Permission denied. Something else answered: 'you are not root here.'");
+        window.dispatchEvent(new CustomEvent("mero:scare", { detail: "whisper" }));
+        break;
+      case "linkedin":
+        print(links.linkedin);
+        break;
+      case "batmobile":
+        print("Igniting the afterburners…");
+        openWindow("batmobile");
+        break;
+      case "boo":
+        print("👻 boo.");
+        window.dispatchEvent(new CustomEvent("mero:scare", { detail: "ghost" }));
+        break;
+      case "pumpkin":
+        print("🎃 it's raining pumpkins.");
+        window.dispatchEvent(new CustomEvent("mero:scare", { detail: "pumpkins" }));
+        break;
+      case "summon":
+        print("Summoning… do not turn around.");
+        window.dispatchEvent(new CustomEvent("mero:scare", { detail: "jump" }));
+        break;
+      case "howl":
+        print("🐺");
+        window.dispatchEvent(new CustomEvent("mero:scare", { detail: "howl" }));
+        break;
+      case "exorcise":
+        print("Casting out spirits… (they'll be back).");
+        window.dispatchEvent(new CustomEvent("mero:scare", { detail: "flicker" }));
+        break;
+      case "cat":
+        print(arg.includes("grimoire") ? "Hmm: 'The password is the thing behind you.' Try: summon" : `cat: ${arg || "?"}: no such file`);
         break;
       default:
         print(`${cmd}: command not found. Type 'help'.`);
@@ -261,7 +306,7 @@ export default function ContactTerminalApp() {
     <div
       ref={scrollRef}
       onClick={() => inputRef.current?.focus()}
-      className="h-full cursor-text overflow-auto bg-[#0a0f1a] px-4 py-3.5 font-mono text-[13px] leading-relaxed text-[#d7e4ff]"
+      className="h-full cursor-text overflow-auto bg-[#08040c] px-4 py-3.5 font-mono text-[13px] leading-relaxed text-[#f0dcc4]"
     >
       {lines.map((line) => (
         <div key={line.id} className="whitespace-pre-wrap break-words">
@@ -269,7 +314,7 @@ export default function ContactTerminalApp() {
         </div>
       ))}
       <div className="flex gap-2">
-        <span className="text-ok">guest@mero:~$</span>
+        <span className="text-ok">guest@crypt:~$</span>
         <input
           ref={inputRef}
           type="text"
@@ -280,7 +325,7 @@ export default function ContactTerminalApp() {
           autoCapitalize="off"
           spellCheck={false}
           aria-label="Terminal input"
-          className="min-w-0 flex-1 border-0 bg-transparent p-0 font-mono text-[13px] text-[#d7e4ff] outline-none"
+          className="min-w-0 flex-1 border-0 bg-transparent p-0 font-mono text-[13px] text-[#f0dcc4] outline-none"
         />
       </div>
     </div>

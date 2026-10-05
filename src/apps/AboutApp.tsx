@@ -6,7 +6,9 @@ export default function AboutApp() {
 
   return (
     <div>
-      <h1 className="mb-1.5 text-[26px] font-semibold leading-tight tracking-tight">Hi, I'm Ammar.</h1>
+      <h1 className="mb-1.5 font-spooky text-[36px] leading-tight tracking-wide text-accent text-glow">
+        Hi, I&apos;m Ammar… <span className="animate-flicker">👻</span>
+      </h1>
       <p className="mb-3 max-w-[68ch] text-[16.5px] leading-relaxed">
         I build fast, resilient web applications and high-concurrency backends—from conversion-focused landing pages to
         real-time event pipelines and distributed task queues.
@@ -34,20 +36,28 @@ export default function AboutApp() {
         <button
           type="button"
           onClick={() => openWindow("projects")}
-          className="rounded-[7px] border border-accent bg-accent px-3.5 py-2 text-[13.5px] font-medium text-accentink hover:bg-[#ffc16b]"
+          className="rounded-[7px] border border-accent bg-accent px-3.5 py-2 text-[13.5px] font-medium text-accentink hover:bg-[#ff9d4d]"
         >
           Browse projects
         </button>
         <a
           href={PROFILE.cv}
           download
-          className="rounded-[7px] border border-edge px-3.5 py-2 text-[13.5px] font-medium hover:border-title hover:bg-white"
+          className="rounded-[7px] border border-edge px-3.5 py-2 text-[13.5px] font-medium hover:border-title hover:bg-white/10"
         >
           Download CV
         </a>
         <a
+          href={PROFILE.linkedin}
+          target="_blank"
+          rel="noopener"
+          className="rounded-[7px] border border-edge px-3.5 py-2 text-[13.5px] font-medium hover:border-accent hover:bg-white/10"
+        >
+          LinkedIn
+        </a>
+        <a
           href={`mailto:${PROFILE.email}`}
-          className="rounded-[7px] border border-edge px-3.5 py-2 text-[13.5px] font-medium hover:border-title hover:bg-white"
+          className="rounded-[7px] border border-edge px-3.5 py-2 text-[13.5px] font-medium hover:border-title hover:bg-white/10"
         >
           Email me
         </a>
@@ -58,7 +68,7 @@ export default function AboutApp() {
 
 function Fact({ big, small }: { big: string; small: string }) {
   return (
-    <div className="rounded-lg border border-edge bg-white px-3 py-2.5">
+    <div className="rounded-lg border border-edge bg-white/[0.06] px-3 py-2.5">
       <b className="block text-[15px]">{big}</b>
       <small className="text-xs text-muted">{small}</small>
     </div>

@@ -3,6 +3,7 @@ import BootScreen from "./components/BootScreen";
 import Desktop from "./components/Desktop";
 import TaskBar from "./components/TaskBar";
 import Effects from "./components/Effects";
+import Haunt from "./components/Haunt";
 import StartMenu from "./components/StartMenu";
 import { WindowManagerProvider, useWindowManager } from "./state/WindowManagerContext";
 
@@ -67,6 +68,7 @@ function Shell() {
       {!booted && <BootScreen key={bootKey} onDone={handleBootDone} />}
       <Desktop />
       <Effects />
+      <Haunt active={booted} />
       <StartMenu open={startOpen} onClose={() => setStartOpen(false)} onRestart={restart} />
       <TaskBar startOpen={startOpen} onToggleStart={() => setStartOpen((v) => !v)} />
     </>

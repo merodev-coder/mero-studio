@@ -11,11 +11,11 @@ export default function TechApp() {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {TECH.map((g) => (
-          <section key={g.group} className="rounded-lg border border-edge bg-white p-3.5">
+          <section key={g.group} className="rounded-lg border border-edge bg-white/[0.06] p-3.5">
             <h2 className="mb-2.5 text-sm font-semibold">{g.group}</h2>
             <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
               {g.items.map((item) => (
-                <li key={item} className="rounded-full border border-edge bg-white px-2.5 py-1 font-mono text-xs">
+                <li key={item} className="rounded-full border border-edge bg-white/[0.06] px-2.5 py-1 font-mono text-xs">
                   {item}
                 </li>
               ))}

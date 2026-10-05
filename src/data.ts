@@ -7,6 +7,7 @@ export const PROFILE: Profile = {
   email: "merodev1310@gmail.com",
   phone: "+20 101 704 4628",
   github: "https://github.com/merodev-coder",
+  linkedin: "https://www.linkedin.com/in/ammar-altanany-8642a9309/",
   cv: "/assets/Ammar_Altanany_CV.pdf",
 };
 
@@ -191,6 +192,7 @@ export const TECH: TechGroup[] = [
     level: 88,
     items: ["Node.js", "Express.js", "Go", "PHP", "SQL", "PostgreSQL", "MongoDB", "Mongoose", "Redis (Streams, caching, Pub/Sub)"],
   },
+  { group: "AI & integrations", level: 80, items: ["LLM integration", "Embeddings", "Semantic search", "Prompt engineering", "WhatsApp Business API", "Discord API"] },
   {
     group: "Marketing & CMS",
     level: 82,
@@ -211,10 +213,12 @@ export const STATIC_APPS: Record<StaticAppId, AppMeta> = {
   projects: { title: "C:/Projects", icon: "folder", width: 700, height: 520, flush: true },
   contact: { title: "contact.sh", icon: "term", width: 640, height: 440, flush: true },
   snake: { title: "snake.exe", icon: "game", width: 400, height: 540, flush: true },
+  batmobile: { title: "batmobile.exe", icon: "bat", width: 860, height: 560, flush: true },
+  cursed: { title: "DO_NOT_OPEN.txt", icon: "skull", width: 460, height: 380, flush: true },
   cv: { title: "Ammar_Altanany_CV.pdf", icon: "pdf", width: 760, height: 620, flush: true },
 };
 
-export const DESKTOP_ORDER: StaticAppId[] = ["about", "experience", "tech", "projects", "contact", "snake", "cv"];
+export const DESKTOP_ORDER: StaticAppId[] = ["about", "experience", "tech", "projects", "contact", "snake", "batmobile", "cv"];
 
 export function findProject(id: string): Project | undefined {
   return PROJECTS.find((p) => p.id === id);

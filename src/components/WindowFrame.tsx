@@ -67,7 +67,7 @@ export default function WindowFrame({ win, isActive, desktopRef, children }: Pro
         }}
         className={[
           "flex h-[38px] flex-none select-none items-center gap-2.5 pl-3 pr-2",
-          isActive ? "bg-title" : "bg-[#34405c]",
+          isActive ? "bg-title" : "bg-[#2a1420]",
           fullscreen ? "cursor-default" : "cursor-grab active:cursor-grabbing",
           "text-titletext",
         ].join(" ")}

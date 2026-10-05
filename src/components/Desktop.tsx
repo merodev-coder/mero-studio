@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { DESKTOP_ORDER, STATIC_APPS } from "../data";
 import DesktopIcon from "./DesktopIcon";
@@ -10,6 +10,12 @@ import { renderApp } from "../apps/registry";
 export default function Desktop() {
   const { windows, openWindow, isTopWindow } = useWindowManager();
   const desktopRef = useRef<HTMLDivElement>(null);
+  const [cursed, setCursed] = useState(false);
+  useEffect(() => {
+    const on = () => setCursed(true);
+    window.addEventListener("mero:cursed", on);
+    return () => window.removeEventListener("mero:cursed", on);
+  }, []);
 
   return (
     <main
@@ -27,7 +33,7 @@ export default function Desktop() {
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           backgroundImage:
-            "radial-gradient(1200px 700px at 78% 8%, rgba(255,179,71,.14), transparent 60%), radial-gradient(900px 600px at 10% 100%, rgba(16,82,92,.75), transparent 65%)",
+            "radial-gradient(1200px 700px at 78% 8%, rgba(255,122,26,.12), transparent 60%), radial-gradient(900px 600px at 10% 100%, rgba(58,15,46,.6), transparent 65%)",
         }}
       />
       <SceneBackground />
@@ -50,15 +56,16 @@ export default function Desktop() {
         {DESKTOP_ORDER.map((id) => (
           <DesktopIcon key={id} label={STATIC_APPS[id].title} icon={STATIC_APPS[id].icon} onOpen={() => openWindow(id)} />
         ))}
+        {cursed && <DesktopIcon label={STATIC_APPS.cursed.title} icon="skull" onOpen={() => openWindow("cursed")} />}
       </div>
 
       <aside className="pointer-events-none absolute right-3 top-3 z-0 hidden max-w-[230px] rotate-[1.5deg] rounded-lg bg-accent px-3.5 py-3 text-[13px] leading-relaxed text-accentink shadow-[0_10px_24px_rgba(0,0,0,0.35)] sm:block">
-        <strong className="block text-[15px]">Welcome.</strong>
-        Double-click a file to open it.<br />Psst: try the Konami code.
+        <strong className="block font-spooky text-[20px] tracking-wide">Welcome, mortal.</strong>
+        Double-click a file to open it.<br />Psst: some things only appear if you wait… or type them.
       </aside>
       <aside className="pointer-events-none absolute bottom-3.5 right-3 z-0 max-w-[200px] rounded-lg bg-accent px-3.5 py-3 text-[13px] leading-relaxed text-accentink shadow-[0_10px_24px_rgba(0,0,0,0.35)] sm:hidden">
-        <strong className="block text-[15px]">Welcome.</strong>
-        Tap a file to open it.
+        <strong className="block font-spooky text-[20px] tracking-wide">Welcome, mortal.</strong>
+        Tap a file to open it. Don't look behind you.
       </aside>
 
       <div className="pointer-events-none absolute inset-0">

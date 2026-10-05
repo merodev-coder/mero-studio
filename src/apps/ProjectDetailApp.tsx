@@ -7,8 +7,8 @@ const STATUS_LABEL: Record<Project["status"], string> = {
 };
 
 const STATUS_CLASS: Record<Project["status"], string> = {
-  live: "bg-[#0f5a3d]",
-  repo: "bg-[#3b2a6b]",
+  live: "bg-[#1d4d0f]",
+  repo: "bg-[#4a1d6b]",
   private: "bg-title",
 };
 
@@ -38,7 +38,7 @@ export default function ProjectDetailApp({ project }: { project: Project }) {
       <h2 className="mb-2 mt-6 text-[15px] font-semibold">{project.status === "live" ? "Focus areas" : "Built with"}</h2>
       <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
         {project.stack.map((item) => (
-          <li key={item} className="rounded-full border border-edge bg-white px-2.5 py-1 font-mono text-xs">
+          <li key={item} className="rounded-full border border-edge bg-white/[0.06] px-2.5 py-1 font-mono text-xs">
             {item}
           </li>
         ))}
@@ -54,8 +54,8 @@ export default function ProjectDetailApp({ project }: { project: Project }) {
               rel="noopener"
               className={
                 link.hot
-                  ? "rounded-[7px] border border-accent bg-accent px-3.5 py-2 text-[13.5px] font-medium text-accentink hover:bg-[#ffc16b]"
-                  : "rounded-[7px] border border-edge px-3.5 py-2 text-[13.5px] font-medium hover:border-title hover:bg-white"
+                  ? "rounded-[7px] border border-accent bg-accent px-3.5 py-2 text-[13.5px] font-medium text-accentink hover:bg-[#ff9d4d]"
+                  : "rounded-[7px] border border-edge px-3.5 py-2 text-[13.5px] font-medium hover:border-title hover:bg-white/10"
               }
             >
               {link.label}

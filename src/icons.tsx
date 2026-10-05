@@ -16,9 +16,9 @@ export function DocIcon() {
 export function LogIcon() {
   return (
     <svg viewBox="0 0 48 48">
-      <rect x="6" y="8" width="36" height="32" rx="4" fill="#0e1626" stroke="#3a4d73" strokeWidth="2" />
-      <path d="M13 19l6 5-6 5" fill="none" stroke="#38d996" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M23 30h11" stroke="#ffb347" strokeWidth="3" strokeLinecap="round" />
+      <rect x="6" y="8" width="36" height="32" rx="4" fill="#0d0713" stroke="#6b3a7d" strokeWidth="2" />
+      <path d="M13 19l6 5-6 5" fill="none" stroke="#8dff4f" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M23 30h11" stroke="#ff7a1a" strokeWidth="3" strokeLinecap="round" />
     </svg>
   );
 }
@@ -26,9 +26,9 @@ export function LogIcon() {
 export function SysIcon() {
   return (
     <svg viewBox="0 0 48 48">
-      <rect x="12" y="12" width="24" height="24" rx="4" fill="#1b2846" stroke="#7aa2ff" strokeWidth="2.4" />
-      <rect x="19" y="19" width="10" height="10" rx="2" fill="#ffb347" />
-      <g stroke="#7aa2ff" strokeWidth="2.4" strokeLinecap="round">
+      <rect x="12" y="12" width="24" height="24" rx="4" fill="#3b0d10" stroke="#ff7a1a" strokeWidth="2.4" />
+      <rect x="19" y="19" width="10" height="10" rx="2" fill="#ff7a1a" />
+      <g stroke="#ff7a1a" strokeWidth="2.4" strokeLinecap="round">
         <path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6" />
       </g>
     </svg>
@@ -72,9 +72,9 @@ export function LiveIcon() {
 export function TermIcon() {
   return (
     <svg viewBox="0 0 48 48">
-      <rect x="5" y="8" width="38" height="32" rx="5" fill="#0a0f1a" stroke="#ffb347" strokeWidth="2" />
-      <path d="M12 19l7 5-7 5" fill="none" stroke="#ffb347" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M23 31h12" stroke="#d7e4ff" strokeWidth="3" strokeLinecap="round" />
+      <rect x="5" y="8" width="38" height="32" rx="5" fill="#08040c" stroke="#ff7a1a" strokeWidth="2" />
+      <path d="M12 19l7 5-7 5" fill="none" stroke="#ff7a1a" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M23 31h12" stroke="#f0dcc4" strokeWidth="3" strokeLinecap="round" />
     </svg>
   );
 }
@@ -95,9 +95,30 @@ export function PdfIcon() {
 export function GameIcon() {
   return (
     <svg viewBox="0 0 48 48">
-      <rect x="5" y="8" width="38" height="32" rx="5" fill="#0a1a12" stroke="#38d996" strokeWidth="2" />
-      <path d="M12 32h10v-8h8v-8" fill="none" stroke="#38d996" strokeWidth="4" strokeLinecap="square" />
-      <rect x="32" y="29" width="5" height="5" fill="#ffb347" />
+      <rect x="5" y="8" width="38" height="32" rx="5" fill="#0a1a12" stroke="#8dff4f" strokeWidth="2" />
+      <path d="M12 32h10v-8h8v-8" fill="none" stroke="#8dff4f" strokeWidth="4" strokeLinecap="square" />
+      <rect x="32" y="29" width="5" height="5" fill="#ff7a1a" />
+    </svg>
+  );
+}
+
+export function BatIcon() {
+  return (
+    <svg viewBox="0 0 48 48">
+      <rect x="5" y="8" width="38" height="32" rx="5" fill="#0a0510" stroke="#ff7a1a" strokeWidth="2" />
+      <path d="M24 33l-3-5-5 3 2-6-7-4 8 1 3-5 3 5 8-1-7 4 2 6-5-3z" fill="#ff7a1a" />
+      <circle cx="22" cy="21" r="1" fill="#fff" /><circle cx="26" cy="21" r="1" fill="#fff" />
+    </svg>
+  );
+}
+
+export function SkullIcon() {
+  return (
+    <svg viewBox="0 0 48 48">
+      <path d="M24 5c-9 0-15 6-15 14 0 5 2 8 5 10v7h6v-3h8v3h6v-7c3-2 5-5 5-10 0-8-6-14-15-14z" fill="#f2ead8" />
+      <circle cx="18" cy="21" r="4" fill="#150b1d" /><circle cx="30" cy="21" r="4" fill="#150b1d" />
+      <circle cx="18" cy="21" r="1.4" fill="#ff2a2a" /><circle cx="30" cy="21" r="1.4" fill="#ff2a2a" />
+      <path d="M22 29l2-3 2 3z" fill="#150b1d" />
     </svg>
   );
 }
@@ -112,6 +133,8 @@ const ICONS: Record<IconName, () => ReactElement> = {
   term: TermIcon,
   pdf: PdfIcon,
   game: GameIcon,
+  bat: BatIcon,
+  skull: SkullIcon,
 };
 
 export function Icon({ name }: { name: IconName }) {

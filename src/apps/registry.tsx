@@ -7,6 +7,8 @@ import ProjectsFolderApp from "./ProjectsFolderApp";
 import ContactTerminalApp from "./ContactTerminalApp";
 import SnakeApp from "./SnakeApp";
 import CVApp from "./CVApp";
+import BatmobileApp from "./BatmobileApp";
+import CursedApp from "./CursedApp";
 import ProjectDetailApp from "./ProjectDetailApp";
 
 export function renderApp(id: AppId) {
@@ -29,6 +31,10 @@ export function renderApp(id: AppId) {
       return <ContactTerminalApp />;
     case "snake":
       return <SnakeApp />;
+    case "batmobile":
+      return <BatmobileApp />;
+    case "cursed":
+      return <CursedApp />;
     case "cv":
       return <CVApp />;
     default:

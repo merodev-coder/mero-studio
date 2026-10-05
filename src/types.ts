@@ -7,7 +7,9 @@ export type IconName =
   | "live"
   | "term"
   | "pdf"
-  | "game";
+  | "game"
+  | "bat"
+  | "skull";
 
 export type ProjectStatus = "live" | "repo" | "private";
 
@@ -42,6 +44,7 @@ export interface Profile {
   email: string;
   phone: string;
   github: string;
+  linkedin: string;
   cv: string;
 }
 
@@ -53,7 +56,9 @@ export type StaticAppId =
   | "projects"
   | "contact"
   | "cv"
-  | "snake";
+  | "snake"
+  | "batmobile"
+  | "cursed";
 
 /** Any window id: a static app id, or "proj:<projectId>". */
 export type AppId = StaticAppId | `proj:${string}`;
