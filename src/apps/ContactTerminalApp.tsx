@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { PROFILE } from "../data";
 import { useWindowManager } from "../state/WindowManagerContext";
+import { useTheme } from "../state/ThemeContext";
 import type { AppId } from "../types";
 
 interface Line {
@@ -27,6 +28,8 @@ const OPEN_MAP: Record<string, AppId> = {
   "snake.exe": "snake",
 };
 
+const SPOOKY = ["boo", "pumpkin", "summon", "howl", "exorcise"];
+
 const FORTUNES = [
   "It works on my machine. Ship the machine.",
   "A goroutine a day keeps the deadlock away.",
@@ -38,6 +41,8 @@ const FORTUNES = [
 
 export default function ContactTerminalApp() {
   const { openWindow } = useWindowManager();
+  const { isHalloween, setTheme, theme } = useTheme();
+  const prompt = isHalloween ? "guest@crypt:~$" : "guest@mero:~$";
   const [lines, setLines] = useState<Line[]>([]);
   const [value, setValue] = useState("");
   const [history, setHistory] = useState<string[]>([]);
@@ -78,7 +83,7 @@ export default function ContactTerminalApp() {
   useEffect(() => {
     print(
       <>
-        <span className="text-ok">meroOS contact shell</span> <span className="text-danger">(haunted)</span>
+        <span className="text-ok">meroOS contact shell</span>{isHalloween && <span className="text-danger"> (haunted)</span>}
         <br />
         Type <b>help</b> to see what you can do, or just run <b>contact</b>.
       </>
@@ -93,7 +98,7 @@ export default function ContactTerminalApp() {
         <br />
         Phone &nbsp;&nbsp;{links.phone}
         <br />
-        Based in {PROFILE.city}. Open to freelance work and full-time roles.
+        Based in {PROFILE.city}.
       </>
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -108,7 +113,7 @@ export default function ContactTerminalApp() {
     if (trimmed) {
       print(
         <div className="flex gap-2">
-          <span className="text-ok">guest@crypt:~$</span>
+          <span className="text-ok">{prompt}</span>
           <span>{trimmed}</span>
         </div>
       );
@@ -121,7 +126,22 @@ export default function ContactTerminalApp() {
     const cmd = cmdRaw.toLowerCase();
     const arg = rest.join(" ");
 
+    if (!isHalloween && SPOOKY.includes(cmd)) {
+      print(`${cmd}: command not found. Type 'help'.`);
+      return;
+    }
+
     switch (cmd) {
+      case "theme": {
+        const want = arg.toLowerCase();
+        if (want === "halloween" || want === "normal") {
+          setTheme(want);
+          print(want === "halloween" ? "Halloween theme on. 🎃" : "Normal theme on.");
+        } else {
+          print(`Current theme: ${theme}. Usage: theme halloween | theme normal`);
+        }
+        break;
+      }
       case "help":
         print(
           <>
@@ -141,9 +161,11 @@ export default function ContactTerminalApp() {
             <br />
             &nbsp;&nbsp;snake&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;play a game
             <br />
+            &nbsp;&nbsp;theme&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;switch theme (theme halloween | theme normal)
+            <br />
             &nbsp;&nbsp;fortune, coffee, matrix, confetti
             <br />
-            batmobile, linkedin, and a few things I won't list…
+            {isHalloween ? "batmobile, linkedin, and a few things I won't list…" : "batmobile, linkedin, github, email"}
             <br />
             &nbsp;&nbsp;clear&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clear the screen
           </>
@@ -154,7 +176,7 @@ export default function ContactTerminalApp() {
           <>
             {PROFILE.name}: {PROFILE.role}, {PROFILE.city}.
             <br />
-            Node.js, Go, React and a soft spot for distributed systems.
+            {PROFILE.stackLine}, with a soft spot for distributed systems.
           </>
         );
         break;
@@ -169,7 +191,7 @@ export default function ContactTerminalApp() {
             <br />
             Phone &nbsp;&nbsp;{links.phone}
             <br />
-            Based in {PROFILE.city}. Open to freelance work and full-time roles.
+            Based in {PROFILE.city}.
           </>
         );
         break;
@@ -180,7 +202,7 @@ export default function ContactTerminalApp() {
         print(links.github);
         break;
       case "ls":
-        print(arg.includes("a") ? "about-me.txt  experience.log  tech-stack.sys  Projects/  contact.sh  snake.exe  batmobile.exe  CV.pdf  .grimoire  DO_NOT_OPEN.txt" : "about-me.txt  experience.log  tech-stack.sys  Projects/  contact.sh  snake.exe  batmobile.exe  CV.pdf");
+        print(arg.includes("a") && isHalloween ? "about-me.txt  experience.log  tech-stack.sys  Projects/  contact.sh  snake.exe  batmobile.exe  CV.pdf  .grimoire  DO_NOT_OPEN.txt" : "about-me.txt  experience.log  tech-stack.sys  Projects/  contact.sh  snake.exe  batmobile.exe  CV.pdf");
         break;
       case "cv":
         print("Opening CV…");
@@ -205,15 +227,17 @@ export default function ContactTerminalApp() {
           <>
             <span className="text-accent">guest</span>@<span className="text-accent">meroOS</span>
             <br />
-            OS &nbsp;&nbsp;&nbsp;&nbsp;meroOS 1.0 (React + Three.js + dread)
+            OS &nbsp;&nbsp;&nbsp;&nbsp;meroOS 1.0 (React + Tailwind{isHalloween ? " + Three.js + dread" : ""})
             <br />
             Role &nbsp;&nbsp;{PROFILE.role}
             <br />
-            Stack &nbsp;Go, TypeScript, Node.js, React
+            Stack &nbsp;TypeScript, Next.js, Node.js, Go
             <br />
-            Data &nbsp;&nbsp;Redis, MongoDB, PostgreSQL
+            Data &nbsp;&nbsp;MongoDB, PostgreSQL, Redis
             <br />
-            Recent &nbsp;1 year full-stack on Probot (Discord bot)
+            Now &nbsp;&nbsp;&nbsp;Full-stack at Loolify (Rookn, Kimo Store)
+            <br />
+            Before &nbsp;3 years on Probot, a Discord bot in 10M+ servers
           </>
         );
         break;
@@ -242,8 +266,8 @@ export default function ContactTerminalApp() {
         openWindow("snake");
         break;
       case "sudo":
-        print("Permission denied. Something else answered: 'you are not root here.'");
-        window.dispatchEvent(new CustomEvent("mero:scare", { detail: "whisper" }));
+        print(isHalloween ? "Permission denied. Something else answered: 'you are not root here.'" : "Permission denied: you are not root here.");
+        if (isHalloween) window.dispatchEvent(new CustomEvent("mero:scare", { detail: "whisper" }));
         break;
       case "linkedin":
         print(links.linkedin);
@@ -273,7 +297,7 @@ export default function ContactTerminalApp() {
         window.dispatchEvent(new CustomEvent("mero:scare", { detail: "flicker" }));
         break;
       case "cat":
-        print(arg.includes("grimoire") ? "Hmm: 'The password is the thing behind you.' Try: summon" : `cat: ${arg || "?"}: no such file`);
+        print(arg.includes("grimoire") && isHalloween ? "Hmm: 'The password is the thing behind you.' Try: summon" : `cat: ${arg || "?"}: no such file`);
         break;
       default:
         print(`${cmd}: command not found. Type 'help'.`);
@@ -306,7 +330,7 @@ export default function ContactTerminalApp() {
     <div
       ref={scrollRef}
       onClick={() => inputRef.current?.focus()}
-      className="h-full cursor-text overflow-auto bg-[#08040c] px-4 py-3.5 font-mono text-[13px] leading-relaxed text-[#f0dcc4]"
+      className="pane-dark h-full cursor-text overflow-auto bg-term px-4 py-3.5 font-mono text-[13px] leading-relaxed text-ink2"
     >
       {lines.map((line) => (
         <div key={line.id} className="whitespace-pre-wrap break-words">
@@ -314,7 +338,7 @@ export default function ContactTerminalApp() {
         </div>
       ))}
       <div className="flex gap-2">
-        <span className="text-ok">guest@crypt:~$</span>
+        <span className="text-ok">{prompt}</span>
         <input
           ref={inputRef}
           type="text"
@@ -325,7 +349,7 @@ export default function ContactTerminalApp() {
           autoCapitalize="off"
           spellCheck={false}
           aria-label="Terminal input"
-          className="min-w-0 flex-1 border-0 bg-transparent p-0 font-mono text-[13px] text-[#f0dcc4] outline-none"
+          className="min-w-0 flex-1 border-0 bg-transparent p-0 font-mono text-[13px] text-ink2 outline-none"
         />
       </div>
     </div>

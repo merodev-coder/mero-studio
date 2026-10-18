@@ -1,34 +1,48 @@
 import type { Config } from "tailwindcss";
 
+/** Every colour is a CSS variable (space-separated RGB) so the whole OS can swap themes via [data-theme]. */
+const c = (name: string) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        ink: "#06020a",
-        deep: "#190a26",
-        teal: "#3a0f2e",
-        win: "#150b1d",
-        win2: "#201129",
-        edge: "#4d2b5e",
-        title: "#3b0d10",
-        titletext: "#ffe8cc",
-        ink2: "#f0dcc4",
-        muted: "#a58bb4",
-        accent: "#ff7a1a",
-        accentink: "#1c0900",
-        link: "#ff9d4d",
-        ok: "#8dff4f",
-        danger: "#ff2a2a",
+        ink: c("ink"), // page / wallpaper base
+        deep: c("deep"), // wallpaper gradient start
+        win: c("win"), // window body
+        win2: c("win2"), // secondary surface
+        edge: c("edge"), // borders
+        edge2: c("edge2"), // borders on the taskbar
+        title: c("title"), // active title bar
+        titleoff: c("titleoff"), // inactive title bar
+        titletext: c("titletext"), // text on title bar / taskbar
+        bar: c("bar"), // taskbar
+        panel: c("panel"), // start menu
+        pane: c("pane"), // log-style panes
+        term: c("term"), // terminal / game
+        ink2: c("ink2"), // body text
+        muted: c("muted"),
+        icontext: c("icontext"), // desktop icon labels (sit on the wallpaper)
+        tint: c("tint"), // hover / card overlay base
+        accent: c("accent"),
+        accentink: c("accentink"),
+        link: c("link"), // accent hover
+        ok: c("ok"),
+        danger: c("danger"),
+        statuslive: c("statuslive"),
+        statusrepo: c("statusrepo"),
+        statusprivate: c("statusprivate"),
       },
       fontFamily: {
         spooky: ["Creepster", "JetBrains Mono", "cursive"],
+        display: ["var(--font-display)"],
         ui: ["IBM Plex Sans", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "SF Mono", "Menlo", "Consolas", "monospace"],
       },
       boxShadow: {
-        win: "0 24px 60px rgba(0,0,0,.7), 0 0 28px rgba(255,122,26,.28)",
-        wininactive: "0 12px 30px rgba(0,0,0,.35)",
+        win: "var(--shadow-win)",
+        wininactive: "var(--shadow-wininactive)",
       },
     },
   },

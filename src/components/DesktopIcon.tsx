@@ -31,8 +31,8 @@ export default function DesktopIcon({ label, icon, onOpen, dark = false }: Props
       className={[
         "flex h-[104px] w-[100px] flex-col items-center gap-1.5 rounded-lg border border-transparent px-1 py-2 text-center",
         dark
-          ? `text-ink2 ${selected ? "border-accent/60 bg-accent/25" : "hover:bg-white/[0.07]"}`
-          : `text-[#ffe8cc] ${selected ? "border-accent/60 bg-accent/[0.16]" : "hover:bg-white/[0.07]"}`,
+          ? `text-ink2 ${selected ? "border-accent/60 bg-accent/25" : "hover:bg-tint/[0.07]"}`
+          : `text-icontext ${selected ? "border-accent/60 bg-accent/[0.16]" : "hover:bg-tint/[0.07]"}`,
       ].join(" ")}
     >
       <span className="h-[46px] w-[46px] flex-none drop-shadow-[0_3px_6px_rgba(0,0,0,0.35)]">
@@ -41,7 +41,7 @@ export default function DesktopIcon({ label, icon, onOpen, dark = false }: Props
       <span
         className={[
           "font-mono text-[11.5px] leading-tight [word-break:break-word]",
-          dark ? "" : "[text-shadow:0_1px_3px_rgba(0,0,0,0.7)]",
+          dark ? "" : "icon-label",
         ].join(" ")}
       >
         {label}

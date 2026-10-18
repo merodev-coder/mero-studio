@@ -82,15 +82,15 @@ export default function SnakeApp() {
   };
 
   return (
-    <div ref={root} tabIndex={0} onKeyDown={onKey} className="flex h-full flex-col items-center gap-3 bg-[#0d0713] p-4 font-mono text-[13px] text-[#f0dcc4] outline-none">
+    <div ref={root} tabIndex={0} onKeyDown={onKey} className="pane-dark flex h-full flex-col items-center gap-3 bg-term p-4 font-mono text-[13px] text-ink2 outline-none">
       <div className="flex w-full max-w-[360px] justify-between">
         <span>score <b className="text-ok">{score}</b></span>
-        <span className="text-[#a58bb4]">best {best}</span>
+        <span className="text-muted">best {best}</span>
       </div>
       <div className="relative">
-        <canvas ref={canvas} width={N * CELL} height={N * CELL} className="rounded border border-[#4d2b5e]" />
+        <canvas ref={canvas} width={N * CELL} height={N * CELL} className="rounded border border-edge" />
         {over && (
-          <button type="button" onClick={start} className="absolute inset-0 grid place-items-center bg-[#08040c]/80 text-accent">
+          <button type="button" onClick={start} className="absolute inset-0 grid place-items-center bg-term/80 text-accent">
             {score > 0 ? `game over · ${score} · play again` : "press space or tap to play"}
           </button>
         )}
@@ -98,11 +98,11 @@ export default function SnakeApp() {
       <div className="grid grid-cols-3 gap-1.5 sm:hidden">
         {[["", ""], ["up", "▲"], ["", ""], ["left", "◀"], ["down", "▼"], ["right", "▶"]].map(([d, l], i) =>
           d ? (
-            <button key={i} type="button" onClick={() => turn(d)} className="h-11 w-14 rounded border border-[#4d2b5e] bg-[#24122f]">{l}</button>
+            <button key={i} type="button" onClick={() => turn(d)} className="h-11 w-14 rounded border border-edge bg-win2">{l}</button>
           ) : <span key={i} />
         )}
       </div>
-      <p className="hidden text-xs text-[#a58bb4] sm:block">arrow keys or WASD</p>
+      <p className="hidden text-xs text-muted sm:block">arrow keys or WASD</p>
     </div>
   );
 }

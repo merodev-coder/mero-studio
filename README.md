@@ -40,12 +40,14 @@ src/
   icons.tsx                Hand-drawn SVG icon set
   state/
     WindowManagerContext.tsx   Open/close/focus/minimize/maximize state
+    ThemeContext.tsx           Halloween / normal theme state, persisted
   hooks/
     useMediaQuery.ts        Mobile / coarse-pointer / reduced-motion detection
   components/
     Desktop.tsx             Desktop surface, icon grid, window layer
     WindowFrame.tsx          Draggable window chrome (Framer Motion)
-    SceneBackground.tsx       Three.js starfield + wireframe shapes
+    SceneBackground.tsx       Three.js Halloween wallpaper (lazy-loaded, Halloween theme only)
+    ThemeSwitch.tsx           Halloween on/off switch
     TaskBar.tsx, StartMenu.tsx, BootScreen.tsx, DesktopIcon.tsx
   apps/
     AboutApp.tsx, ExperienceApp.tsx, TechApp.tsx,
@@ -66,12 +68,19 @@ generated for it automatically.
 To swap the CV, replace `public/assets/Ammar_Altanany_CV.pdf` and update the
 `cv` field in `PROFILE` in `src/data.ts` if you rename the file.
 
-## A note on this build
+## Themes
 
-This project was written by hand in a sandboxed environment without npm
-registry access, so `npm install` / `npm run build` could not be executed or
-verified here. The code was checked with TypeScript's syntax parser and a
-static unused-import scan, and follows standard Vite + React + Tailwind +
-Framer Motion + Three.js patterns throughout — but you should run
-`npm install && npm run dev` as your first step and open an issue with
-yourself (or ask me) if anything doesn't compile.
+The taskbar has a **Halloween** switch (also on the boot screen, or type `theme normal` / `theme halloween`
+in the contact terminal). The choice is saved in `localStorage`.
+
+- **Halloween**: the original look, with the 3D wallpaper, random scares, the moon, the cursed file and the easter eggs.
+- **Normal**: a clean light desktop. None of the Halloween extras run, and Three.js is never downloaded.
+
+All colours are CSS variables defined in `src/index.css` (`:root[data-theme="halloween"]` and
+`:root[data-theme="normal"]`) and exposed as Tailwind colours in `tailwind.config.ts`, so restyling a theme
+means editing one block of variables. To change which theme first-time visitors see, edit `DEFAULT_THEME` in
+`src/state/ThemeContext.tsx` (and the fallback in the inline script in `index.html`).
+
+## Verifying
+
+`npm install && npm run build` passes (TypeScript check plus Vite build).

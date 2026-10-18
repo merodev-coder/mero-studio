@@ -3,13 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Ammar Altanany — Full-Stack Developer 🎃 Haunted Portfolio</title>
+    <title>Ammar Altanany — Full-Stack Software Engineer</title>
     <meta
       name="description"
-      content="Portfolio of Ammar Altanany, a full-stack web developer in Cairo. Open the files on the desktop to see experience, tech stack and projects."
+      content="Portfolio of Ammar Altanany, a full-stack software engineer in Cairo working with MERN, Next.js, Node.js and Go. Open the files on the desktop to see experience, tech stack and projects."
     />
     <meta name="theme-color" content="#06020a" />
+    <script>
+      try {
+        var t = localStorage.getItem("mero-theme");
+        document.documentElement.dataset.theme = t === "normal" || t === "halloween" ? t : "halloween";
+      } catch (e) {
+        document.documentElement.dataset.theme = "halloween";
+      }
+    </script>
     <link
+      id="favicon"
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%83%3C/text%3E%3C/svg%3E"
     />

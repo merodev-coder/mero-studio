@@ -2,6 +2,102 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ------------------------------------------------------------------ */
+/* Themes. Colours are space-separated RGB so Tailwind opacity works.  */
+/* ------------------------------------------------------------------ */
+:root,
+:root[data-theme="halloween"] {
+  color-scheme: dark;
+  --c-ink: 6 2 10;
+  --c-deep: 25 10 38;
+  --c-win: 21 11 29;
+  --c-win2: 32 17 41;
+  --c-edge: 77 43 94;
+  --c-edge2: 58 31 74;
+  --c-title: 59 13 16;
+  --c-titleoff: 42 20 32;
+  --c-titletext: 255 232 204;
+  --c-bar: 8 3 12;
+  --c-panel: 18 9 26;
+  --c-pane: 13 7 19;
+  --c-term: 8 4 12;
+  --c-ink2: 240 220 196;
+  --c-muted: 165 139 180;
+  --c-icontext: 255 232 204;
+  --c-tint: 255 255 255;
+  --c-accent: 255 122 26;
+  --c-accentink: 28 9 0;
+  --c-link: 255 157 77;
+  --c-ok: 141 255 79;
+  --c-danger: 255 42 42;
+  --c-statuslive: 29 77 15;
+  --c-statusrepo: 74 29 107;
+  --c-statusprivate: 59 13 16;
+  --font-display: "Creepster", "JetBrains Mono", cursive;
+  --display-tracking: 0.025em;
+  --display-weight: 400;
+  --shadow-win: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 28px rgba(255, 122, 26, 0.28);
+  --shadow-wininactive: 0 12px 30px rgba(0, 0, 0, 0.35);
+  --glow: 0 0 12px rgba(255, 122, 26, 0.8), 0 0 28px rgba(255, 42, 42, 0.5);
+  --icon-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  --dots: rgba(255, 255, 255, 0.07);
+  --glow-a: rgba(255, 122, 26, 0.12);
+  --glow-b: rgba(58, 15, 46, 0.6);
+}
+
+:root[data-theme="normal"] {
+  color-scheme: light;
+  --c-ink: 236 240 247;
+  --c-deep: 221 229 243;
+  --c-win: 255 255 255;
+  --c-win2: 243 246 251;
+  --c-edge: 208 215 228;
+  --c-edge2: 51 65 85;
+  --c-title: 30 41 59;
+  --c-titleoff: 100 116 139;
+  --c-titletext: 255 255 255;
+  --c-bar: 30 41 59;
+  --c-panel: 255 255 255;
+  --c-pane: 248 250 252;
+  --c-term: 11 18 32;
+  --c-ink2: 27 34 51;
+  --c-muted: 90 100 120;
+  --c-icontext: 27 34 51;
+  --c-tint: 15 23 42;
+  --c-accent: 47 91 234;
+  --c-accentink: 255 255 255;
+  --c-link: 29 66 200;
+  --c-ok: 21 128 61;
+  --c-danger: 200 30 30;
+  --c-statuslive: 21 128 61;
+  --c-statusrepo: 51 65 160;
+  --c-statusprivate: 71 85 105;
+  --font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --display-tracking: -0.015em;
+  --display-weight: 600;
+  --shadow-win: 0 18px 44px rgba(30, 41, 59, 0.22), 0 0 0 1px rgba(30, 41, 59, 0.06);
+  --shadow-wininactive: 0 8px 22px rgba(30, 41, 59, 0.12);
+  --glow: none;
+  --icon-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+  --dots: rgba(30, 41, 59, 0.09);
+  --glow-a: rgba(47, 91, 234, 0.1);
+  --glow-b: rgba(120, 150, 220, 0.18);
+}
+
+/* Terminal and game panes stay dark in the normal theme, like a real IDE terminal. */
+:root[data-theme="normal"] .pane-dark {
+  --c-term: 11 18 32;
+  --c-win2: 30 41 59;
+  --c-edge: 71 85 105;
+  --c-ink2: 226 232 240;
+  --c-muted: 148 163 184;
+  --c-tint: 255 255 255;
+  --c-accent: 96 165 250;
+  --c-link: 147 197 253;
+  --c-ok: 74 222 128;
+  --c-danger: 248 113 113;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -26,7 +122,13 @@ body {
   color: theme("colors.accentink");
 }
 
-/* Terminal-style scrollbars for a snappier desktop feel */
+/* Headline face: Creepster in Halloween mode, plain IBM Plex Sans in normal mode */
+.font-headline {
+  font-family: var(--font-display);
+  letter-spacing: var(--display-tracking);
+  font-weight: var(--display-weight);
+}
+
 .scroll-slim::-webkit-scrollbar {
   width: 9px;
   height: 9px;
@@ -39,6 +141,25 @@ body {
   background: transparent;
 }
 
+.wallpaper-glow {
+  background-image: radial-gradient(1200px 700px at 78% 8%, var(--glow-a), transparent 60%),
+    radial-gradient(900px 600px at 10% 100%, var(--glow-b), transparent 65%);
+}
+.wallpaper-dots {
+  background-image: radial-gradient(var(--dots) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 85%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 85%);
+}
+.icon-label {
+  text-shadow: var(--icon-shadow);
+}
+
+:focus-visible {
+  outline: 2px solid theme("colors.accent");
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -49,7 +170,7 @@ body {
   }
 }
 
-/* --- haunted keyframes --- */
+/* --- haunted keyframes (only used in Halloween mode) --- */
 @keyframes flicker { 0%,18%,22%,62%,66%,100% { opacity:1 } 20%,64% { opacity:.25 } 21%,65% { opacity:.7 } }
 @keyframes drip { from { transform: translateY(-110%) } to { transform: translateY(0) } }
 @keyframes ghostfly { from { transform: translate(-20vw, 0) } 50% { transform: translate(50vw, -8vh) } to { transform: translate(120vw, 6vh) } }
@@ -59,5 +180,5 @@ body {
 .animate-flicker { animation: flicker 2.4s infinite }
 .animate-shake { animation: shake .4s linear 3 }
 .haunt-glitch { animation: shake .25s linear 4; filter: hue-rotate(160deg) saturate(2) contrast(1.2) }
-.text-glow { text-shadow: 0 0 12px rgba(255,122,26,.8), 0 0 28px rgba(255,42,42,.5) }
+.text-glow { text-shadow: var(--glow) }
 @keyframes fall { from { transform: translateY(-10vh) rotate(0) } to { transform: translateY(115vh) rotate(360deg) } }

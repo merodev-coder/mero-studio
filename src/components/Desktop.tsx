@@ -1,14 +1,18 @@
-import { useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { DESKTOP_ORDER, STATIC_APPS } from "../data";
 import DesktopIcon from "./DesktopIcon";
-import SceneBackground from "./SceneBackground";
 import WindowFrame from "./WindowFrame";
 import { useWindowManager } from "../state/WindowManagerContext";
 import { renderApp } from "../apps/registry";
+import { useTheme } from "../state/ThemeContext";
+
+// Three.js is only needed for the Halloween wallpaper, so it loads on demand.
+const SceneBackground = lazy(() => import("./SceneBackground"));
 
 export default function Desktop() {
   const { windows, openWindow, isTopWindow } = useWindowManager();
+  const { isHalloween } = useTheme();
   const desktopRef = useRef<HTMLDivElement>(null);
   const [cursed, setCursed] = useState(false);
   useEffect(() => {
@@ -27,26 +31,13 @@ export default function Desktop() {
       }}
       ref={desktopRef}
     >
-      {/* radial accent glows, matching the original wallpaper */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(1200px 700px at 78% 8%, rgba(255,122,26,.12), transparent 60%), radial-gradient(900px 600px at 10% 100%, rgba(58,15,46,.6), transparent 65%)",
-        }}
-      />
-      <SceneBackground />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          backgroundImage: "radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-          maskImage: "linear-gradient(to bottom, rgba(0,0,0,.9), transparent 85%)",
-          WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,.9), transparent 85%)",
-        }}
-      />
+      <div aria-hidden="true" className="wallpaper-glow pointer-events-none absolute inset-0 z-0" />
+      {isHalloween && (
+        <Suspense fallback={null}>
+          <SceneBackground />
+        </Suspense>
+      )}
+      <div aria-hidden="true" className="wallpaper-dots pointer-events-none absolute inset-0 z-0" />
 
       <div
         role="list"
@@ -56,16 +47,18 @@ export default function Desktop() {
         {DESKTOP_ORDER.map((id) => (
           <DesktopIcon key={id} label={STATIC_APPS[id].title} icon={STATIC_APPS[id].icon} onOpen={() => openWindow(id)} />
         ))}
-        {cursed && <DesktopIcon label={STATIC_APPS.cursed.title} icon="skull" onOpen={() => openWindow("cursed")} />}
+        {isHalloween && cursed && <DesktopIcon label={STATIC_APPS.cursed.title} icon="skull" onOpen={() => openWindow("cursed")} />}
       </div>
 
-      <aside className="pointer-events-none absolute right-3 top-3 z-0 hidden max-w-[230px] rotate-[1.5deg] rounded-lg bg-accent px-3.5 py-3 text-[13px] leading-relaxed text-accentink shadow-[0_10px_24px_rgba(0,0,0,0.35)] sm:block">
-        <strong className="block font-spooky text-[20px] tracking-wide">Welcome, mortal.</strong>
-        Double-click a file to open it.<br />Psst: some things only appear if you wait… or type them.
+      <aside className="pointer-events-none absolute right-3 top-3 z-0 hidden max-w-[230px] rotate-[1.5deg] rounded-lg bg-accent px-3.5 py-3 text-[13px] leading-relaxed text-accentink shadow-[0_10px_24px_rgba(0,0,0,0.25)] sm:block">
+        <strong className="font-headline block text-[20px]">{isHalloween ? "Welcome, mortal." : "Welcome."}</strong>
+        Double-click a file to open it.
+        <br />
+        {isHalloween ? "Psst: some things only appear if you wait… or type them." : "Start with about-me.txt or the Projects folder."}
       </aside>
-      <aside className="pointer-events-none absolute bottom-3.5 right-3 z-0 max-w-[200px] rounded-lg bg-accent px-3.5 py-3 text-[13px] leading-relaxed text-accentink shadow-[0_10px_24px_rgba(0,0,0,0.35)] sm:hidden">
-        <strong className="block font-spooky text-[20px] tracking-wide">Welcome, mortal.</strong>
-        Tap a file to open it. Don't look behind you.
+      <aside className="pointer-events-none absolute bottom-3.5 right-3 z-0 max-w-[200px] rounded-lg bg-accent px-3.5 py-3 text-[13px] leading-relaxed text-accentink shadow-[0_10px_24px_rgba(0,0,0,0.25)] sm:hidden">
+        <strong className="font-headline block text-[20px]">{isHalloween ? "Welcome, mortal." : "Welcome."}</strong>
+        {isHalloween ? "Tap a file to open it. Don't look behind you." : "Tap a file to open it."}
       </aside>
 
       <div className="pointer-events-none absolute inset-0">

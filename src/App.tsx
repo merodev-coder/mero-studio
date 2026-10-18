@@ -5,6 +5,7 @@ import TaskBar from "./components/TaskBar";
 import Effects from "./components/Effects";
 import Haunt from "./components/Haunt";
 import StartMenu from "./components/StartMenu";
+import { useTheme } from "./state/ThemeContext";
 import { WindowManagerProvider, useWindowManager } from "./state/WindowManagerContext";
 
 function Shell() {
@@ -12,6 +13,7 @@ function Shell() {
   const [startOpen, setStartOpen] = useState(false);
   const [bootKey, setBootKey] = useState(0);
   const { windows, openWindow, closeWindow } = useWindowManager();
+  const { isHalloween } = useTheme();
 
   const handleBootDone = useCallback(() => {
     setBooted(true);
@@ -56,6 +58,11 @@ function Shell() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [startOpen, windows, closeWindow]);
 
+  // The cursed file only exists in Halloween mode, so close it if the theme is switched off.
+  useEffect(() => {
+    if (!isHalloween) closeWindow("cursed");
+  }, [isHalloween, closeWindow]);
+
   const restart = () => {
     setStartOpen(false);
     windows.forEach((w) => closeWindow(w.id));
@@ -68,7 +75,7 @@ function Shell() {
       {!booted && <BootScreen key={bootKey} onDone={handleBootDone} />}
       <Desktop />
       <Effects />
-      <Haunt active={booted} />
+      {isHalloween && <Haunt active={booted} />}
       <StartMenu open={startOpen} onClose={() => setStartOpen(false)} onRestart={restart} />
       <TaskBar startOpen={startOpen} onToggleStart={() => setStartOpen((v) => !v)} />
     </>

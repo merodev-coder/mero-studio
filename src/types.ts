@@ -33,14 +33,23 @@ export interface Project {
 
 export interface TechGroup {
   group: string;
-  level: number;
   items: string[];
+}
+
+export interface ExperienceItem {
+  title: string;
+  company: string;
+  period: string;
+  note?: string;
+  points: string[];
 }
 
 export interface Profile {
   name: string;
   role: string;
+  stackLine: string;
   city: string;
+  site: string;
   email: string;
   phone: string;
   github: string;

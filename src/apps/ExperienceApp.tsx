@@ -1,65 +1,50 @@
+import { EDUCATION, EXPERIENCE, LANGUAGES } from "../data";
+import { useTheme } from "../state/ThemeContext";
+
+const bullet = "relative pl-[22px] before:absolute before:left-1 before:text-ok before:content-['+']";
+
 export default function ExperienceApp() {
+  const { isHalloween } = useTheme();
   return (
-    <div className="min-h-full bg-[#0d0713] px-6 py-5 font-mono text-[13px] leading-7 text-[#f0dcc4]">
-      <div className="text-[#a58bb4]"># work history · newest first · ☠ dig deeper at your own risk</div>
-      <hr className="my-5 border-t border-dashed border-[#4d2b5e]" />
+    <div className="min-h-full bg-pane px-6 py-5 font-mono text-[13px] leading-7 text-ink2">
+      <div className="text-muted"># work history · newest first{isHalloween ? " · ☠ dig deeper at your own risk" : ""}</div>
 
-      <h3 className="text-base font-semibold text-white">Full-Stack Developer</h3>
+      {EXPERIENCE.map((job) => (
+        <section key={`${job.company}-${job.period}`}>
+          <hr className="my-5 border-t border-dashed border-edge" />
+          <h3 className="text-base font-semibold">{job.title}</h3>
+          <div>
+            <span className="text-accent">{job.company}</span>
+            {job.note ? ` · ${job.note}` : ""} · <span className="text-ok">{job.period}</span>
+          </div>
+          <ul className="my-2.5 list-none space-y-2 pl-0">
+            {job.points.map((line) => (
+              <li key={line} className={bullet}>
+                {line}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <hr className="my-5 border-t border-dashed border-edge" />
+      <div className="text-muted"># education</div>
+      <h3 className="text-base font-semibold">{EDUCATION.degree}</h3>
       <div>
-        <span className="text-accent">Probot (Discord bot)</span> · Remote · 1-year contract ·{" "}
-        <span className="text-ok">Sep 2025 – Sep 2026</span>
+        <span className="text-accent">{EDUCATION.school}</span> · <span className="text-ok">{EDUCATION.period}</span>
       </div>
-      <ul className="my-2.5 list-none space-y-2 pl-0">
-        {[
-          "Shipped features and fixes to a live, production Discord bot: commands, event handlers and backend services against the Discord API and persistent storage.",
-          "Kept the bot maintainable and fast with clean-code practices and performance-minded design across the full stack.",
-        ].map((line) => (
-          <li key={line} className="relative pl-[22px] before:absolute before:left-1 before:text-ok before:content-['+']">
-            {line}
-          </li>
-        ))}
-      </ul>
+      <div className="text-muted">{EDUCATION.note}</div>
 
-      <hr className="my-5 border-t border-dashed border-[#4d2b5e]" />
-
-      <h3 className="text-base font-semibold text-white">Full-Stack Developer</h3>
+      <hr className="my-5 border-t border-dashed border-edge" />
+      <div className="text-muted"># languages</div>
       <div>
-        <span className="text-accent">Freelance</span> · Remote ·{" "}
-        <span className="text-ok">2024 – present</span>
-      </div>
-      <ul className="my-2.5 list-none space-y-2 pl-0">
-        {[
-          "Built a fully custom multi-tenant WhatsApp AI agent (Node.js, WhatsApp Business API, LLM, MongoDB) that replies in real time using per-client business knowledge and managed prompt context.",
-          "Delivered complete products end-to-end (React, Node.js/Express, Go) with secure authentication, REST and realtime APIs, MongoDB/PostgreSQL schemas, deployment and monitoring.",
-          "Built concurrent Go backend services with goroutines and channels for high-throughput, low-latency task processing.",
-          "Shipped a support-ticket bot (Node.js, Discord.js, MongoDB) with dynamic channel creation, transcript generation, secure permissions, and persistent logs and analytics.",
-        ].map((line) => (
-          <li key={line} className="relative pl-[22px] before:absolute before:left-1 before:text-ok before:content-['+']">
-            {line}
-          </li>
+        {LANGUAGES.map((l, i) => (
+          <span key={l.name}>
+            {i > 0 && " · "}
+            <span className="text-accent">{l.name}</span> ({l.level})
+          </span>
         ))}
-      </ul>
-
-      <hr className="my-5 border-t border-dashed border-[#4d2b5e]" />
-      <div className="text-[#a58bb4]"># education</div>
-      <h3 className="text-base font-semibold text-white">Bachelor's degree</h3>
-      <div>
-        <span className="text-accent">Helwan International Technological University (HITU)</span> ·{" "}
-        <span className="text-ok">Present</span>
       </div>
-
-      <hr className="my-5 border-t border-dashed border-[#4d2b5e]" />
-      <div className="text-[#a58bb4]"># working style</div>
-      <ul className="my-2.5 list-none space-y-2 pl-0">
-        {[
-          "Strong grasp of concurrent and asynchronous programming, event loops and server-side logic.",
-          "Self-motivated, quick learner, strong at planning systems across the full stack.",
-        ].map((line) => (
-          <li key={line} className="relative pl-[22px] before:absolute before:left-1 before:text-ok before:content-['+']">
-            {line}
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

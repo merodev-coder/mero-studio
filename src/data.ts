@@ -1,9 +1,11 @@
-import type { Profile, Project, TechGroup, StaticAppId, AppMeta } from "./types";
+import type { Profile, Project, TechGroup, StaticAppId, AppMeta, ExperienceItem } from "./types";
 
 export const PROFILE: Profile = {
   name: "Ammar Altanany",
-  role: "Full-stack developer",
-  city: "Cairo, Egypt",
+  role: "Full-stack software engineer",
+  stackLine: "MERN, Next.js, Node.js, Go",
+  city: "Cairo, Egypt (open to remote)",
+  site: "https://mero-studio.vercel.app",
   email: "merodev1310@gmail.com",
   phone: "+20 101 704 4628",
   github: "https://github.com/merodev-coder",
@@ -11,40 +13,118 @@ export const PROFILE: Profile = {
   cv: "/assets/Ammar_Altanany_CV.pdf",
 };
 
+export const SUMMARY =
+  "Full-stack engineer with 5+ years of experience across Probot, Loolify and freelance work. Spent 3 years on Probot, a Discord bot used in 10M+ servers, owning its database and APIs. Builds with MERN, Next.js and Go; built Rookn solo in 34 days.";
+
+export const EXPERIENCE: ExperienceItem[] = [
+  {
+    title: "Full-Stack Developer",
+    company: "Loolify",
+    period: "Aug 2025 – Present",
+    note: "Remote",
+    points: [
+      "Built and shipped Rookn (rookn.app) solo in 34 days: an Arabic-first web app with a right-to-left interface where students keep certificates, official papers and CVs in searchable folders and tags, private to each user. Stack: Next.js, Node.js, Express, MongoDB.",
+      "Designed an offline-first flow: changes are saved on the device first and synced when the connection returns, across phone and desktop, with full Excel export and restore.",
+      "Implemented secure sign-in with hashed passwords plus Google and Discord OAuth.",
+      "Built Kimo Store (kimostore.net), Mar 2026 – Present: a bilingual English/Arabic Shopify storefront with 5,500+ products, search, wishlist, product compare and installment options.",
+    ],
+  },
+  {
+    title: "Full-Stack Developer",
+    company: "Probot (Discord Bot)",
+    period: "May 2023 – May 2025",
+    note: "Remote",
+    points: [
+      "Built the connection between the Next.js website and dashboard, the backend and the Discord bot, on a product used in 10M+ servers.",
+      "Continued to own the database structure and all the APIs that the website, the dashboard and the bot depend on.",
+      "Built website and dashboard interfaces with Next.js, React and Tailwind CSS, using Radix UI for accessible components and AOS for animations.",
+    ],
+  },
+  {
+    title: "Backend Developer",
+    company: "Probot (Discord Bot)",
+    period: "May 2022 – May 2023",
+    note: "Remote",
+    points: [
+      "Designed the database structure for a Discord bot used in 10M+ servers.",
+      "Built the backend APIs for the bot and the dashboard with Node.js and Eris (Discord API).",
+    ],
+  },
+  {
+    title: "Freelance Full-Stack Developer",
+    company: "Freelance",
+    period: "Mar 2021 – Apr 2022",
+    note: "Remote",
+    points: [
+      "Shipped a support-ticket bot for a client (Node.js, Discord.js, MongoDB) with dynamic channel creation, transcript generation, secure permission handling, and persistent logs and analytics.",
+      "Delivered client products end-to-end with React and Node.js/Express, including authentication, REST APIs, MongoDB schemas and deployment.",
+    ],
+  },
+];
+
+export const EDUCATION = {
+  degree: "Bachelor's Degree in Computer Science",
+  school: "Helwan International Technological University (HITU)",
+  period: "Expected graduation 2028",
+  note: "Includes cybersecurity coursework.",
+};
+
+export const LANGUAGES = [
+  { name: "Arabic", level: "native" },
+  { name: "English", level: "B2" },
+];
+
 export const PROJECTS: Project[] = [
+  {
+    id: "rookn",
+    file: "Rookn.proj",
+    name: "Rookn",
+    kind: "Arabic-first web app · Loolify",
+    status: "live",
+    summary:
+      "An Arabic-first web app with a right-to-left interface where students keep certificates, official papers and CVs in searchable folders and tags, private to each user. I built and shipped it solo in 34 days.",
+    points: [
+      "Offline-first: changes are saved on the device first and synced when the connection returns, across phone and desktop.",
+      "Full Excel export and restore, so users always own their data.",
+      "Secure sign-in with hashed passwords plus Google and Discord OAuth.",
+      "Searchable folders and tags, private to each user.",
+    ],
+    stack: ["Next.js", "Node.js", "Express", "MongoDB", "OAuth", "RTL"],
+    links: [{ label: "Visit rookn.app", url: "https://rookn.app", hot: true }],
+  },
+  {
+    id: "kimo",
+    file: "kimostore.net.proj",
+    name: "Kimo Store",
+    kind: "E-commerce · Electronics · Loolify",
+    status: "live",
+    summary:
+      "A bilingual English/Arabic Shopify storefront for a large Egyptian electronics retailer, with 5,500+ products, selling computers, laptops, phones, home appliances, networking gear and CCTV systems.",
+    points: [
+      "5,500+ products with deep category menus, search, wishlist and product compare.",
+      "Installment options and hot-deals sections with discounts, countdowns and promo codes.",
+      "English and Arabic storefront.",
+      "Built by a team; I was one of the developers on it, not the sole author. In development since Mar 2026.",
+    ],
+    stack: ["Shopify", "E-commerce", "Bilingual EN / AR"],
+    links: [{ label: "Visit live site", url: "https://kimostore.net/", hot: true }],
+  },
   {
     id: "probot",
     file: "Probot.proj",
     name: "Probot",
-    kind: "Discord bot · 1-year contract",
+    kind: "Discord bot · 3 years",
     status: "private",
     summary:
-      "I worked as a full-stack developer on Probot, a Discord bot, for a full year. The contract ran from September 2025 and finished at the start of September 2026.",
+      "A Discord bot used in 10M+ servers. I joined as a backend developer in May 2022, moved to full-stack in May 2023, and stayed until May 2025, owning its database and APIs.",
     points: [
-      "One-year full-stack contract on a live Discord bot, completed at the start of September 2026.",
-      "Built and maintained bot features and backend services across the stack, working with Discord API events, commands and data storage.",
-      "Shipped features and fixes to a bot running in production.",
+      "Designed the database structure for a bot used in 10M+ servers.",
+      "Built the backend APIs for the bot and the dashboard with Node.js and Eris (Discord API).",
+      "Built the connection between the Next.js website and dashboard, the backend and the bot.",
+      "Built website and dashboard interfaces with Next.js, React and Tailwind CSS, using Radix UI for accessible components and AOS for animations.",
     ],
-    stack: ["Discord bot", "Full-stack", "Node.js", "Discord API"],
+    stack: ["Node.js", "Eris", "Next.js", "React", "Tailwind CSS", "Radix UI", "Database design"],
     links: [],
-  },
-  {
-    id: "discordguard",
-    file: "DiscordGuard-Core.proj",
-    name: "DiscordGuard-Core",
-    kind: "Security bot",
-    status: "repo",
-    summary:
-      "A production-grade Discord security bot that spots raids, scam messages and phishing links in real time. Event intake and event processing are split into two services, so heavy traffic can't stall the bot's connection to Discord.",
-    points: [
-      "Gateway service only ingests events and writes them to a Redis Stream in under 1 ms, which prevents heartbeat drops under load.",
-      "Worker pools with consumer groups run the detection layers: a Redis rolling-window rate limiter, a link resolver that follows redirect chains to expose hidden phishing URLs, and an AI semantic scanner (embeddings, with a local regex fallback).",
-      "Raid protection detects machine-speed admin actions and triggers an automatic lockdown.",
-      "Bans and mutes run through the Discord API; every incident is logged permanently to MongoDB, with per-server thresholds, whitelists and daily stats.",
-      "Zod-validated config, graceful shutdown, Vitest tests, Docker Compose and a Turborepo monorepo.",
-    ],
-    stack: ["TypeScript", "Node.js", "discord.js", "Redis Streams", "MongoDB", "Zod", "Vitest", "Docker"],
-    links: [{ label: "View on GitHub", url: "https://github.com/merodev-coder/DiscordGuard-Core", hot: true }],
   },
   {
     id: "goflow",
@@ -53,17 +133,69 @@ export const PROJECTS: Project[] = [
     kind: "Distributed task queue",
     status: "repo",
     summary:
-      "A self-hosted background job system written in Go. You send a job over a REST API, and a pool of workers runs it, retries it if it fails, and reports on it. Several instances can run side by side without processing the same job twice.",
+      "An asynchronous job-processing engine written in Go. You send a job over a REST API, and a pool of workers runs it, retries it if it fails, and reports on it. Several instances can run side by side without processing the same job twice.",
     points: [
-      "Worker pool scales up and down automatically based on live queue depth and processing latency.",
-      "Fault tolerance: exponential backoff with jitter, a dead-letter queue for failed jobs, and panic recovery that never crashes the host process.",
-      "Redis-based distributed locking (SET NX PX) plus idempotency keys prevent duplicate execution across instances.",
+      "Goroutines, channels and context cancellation, with a worker pool that scales up and down based on live queue depth and latency.",
+      "Redis distributed locking (SET NX PX) and deduplication prevent duplicate execution across service instances.",
+      "Exponential-backoff retries with jitter, a dead-letter queue, and panic recovery that never crashes the host process.",
       "Versioned REST API (/api/v1) with API-key auth, health and readiness probes, delayed jobs, and manual replay of dead-lettered jobs.",
-      "PostgreSQL audit log for the full job lifecycle, 7 Prometheus metrics and a 6-panel Grafana dashboard.",
+      "PostgreSQL audit log, 7 Prometheus metrics and a 6-panel Grafana dashboard for latency, errors and worker utilization.",
       "One command starts the whole stack (app, Redis, Postgres, Prometheus, Grafana) with Docker Compose.",
     ],
-    stack: ["Go", "Redis Streams", "PostgreSQL", "Fiber", "Docker", "Prometheus", "Grafana", "Zap"],
+    stack: ["Go", "Redis", "PostgreSQL", "Gin / Fiber", "Docker", "Prometheus", "Grafana"],
     links: [{ label: "View on GitHub", url: "https://github.com/merodev-coder/GoFlow", hot: true }],
+  },
+  {
+    id: "discordguard",
+    file: "DiscordGuard-Core.proj",
+    name: "DiscordGuard-Core",
+    kind: "Event-driven security bot",
+    status: "repo",
+    summary:
+      "A Discord security bot that spots raids, scam messages and phishing links in real time. Event intake and event processing are split into two services, so heavy traffic can't stall the bot's connection to Discord.",
+    points: [
+      "Events are ingested into Redis Streams in under 1 ms and processed in consumer-group worker pools, which prevents gateway heartbeat drops under heavy load.",
+      "Three protection layers: a Redis rolling-window rate limiter, a Levenshtein-based link resolver, and an embedding-based AI scanner with a regex fallback.",
+      "Raid protection detects machine-speed admin actions and triggers an automatic lockdown.",
+      "Every action is logged permanently to MongoDB, with per-server thresholds, whitelists and daily stats.",
+      "Zod-validated config, graceful shutdown, Vitest tests, Docker Compose and a Turborepo monorepo.",
+    ],
+    stack: ["TypeScript", "Node.js", "Discord.js", "Redis Streams", "MongoDB", "Zod", "Vitest", "Docker"],
+    links: [{ label: "View on GitHub", url: "https://github.com/merodev-coder/DiscordGuard-Core", hot: true }],
+  },
+  {
+    id: "luxor",
+    file: "luxorandaswan.com.proj",
+    name: "Luxor and Aswan Travel",
+    kind: "Client website · Travel",
+    status: "live",
+    summary:
+      "A multilingual website for a licensed Egyptian tour operator selling private Egypt tours, luxury Nile cruises and tailor-made trips. Visitors compare packages and cruises, then enquire through a tailor-made trip form or WhatsApp.",
+    points: [
+      "Package and cruise pages with prices, durations and highlights.",
+      "Available in 7 languages: English, French, German, Spanish, Italian, Portuguese and Russian.",
+      "Tailor-made trip inquiry flow and WhatsApp contact.",
+      "Destination pages for Egypt, Jordan, Dubai, Morocco, Oman, Turkey and African safaris.",
+    ],
+    stack: ["Multilingual", "Landing pages", "SEO", "WhatsApp"],
+    links: [{ label: "Visit live site", url: "https://www.luxorandaswan.com/", hot: true }],
+  },
+  {
+    id: "whatsapp-ai",
+    file: "whatsapp-ai-agent.proj",
+    name: "WhatsApp AI Agent",
+    kind: "AI customer-support automation",
+    status: "private",
+    summary:
+      "An AI customer-support agent for pharmacies and other businesses. It replies to customer WhatsApp messages in real time, using knowledge specific to each client's business.",
+    points: [
+      "Per-client business knowledge, so each company gets answers about its own products and services.",
+      "Two-way messaging through the WhatsApp Business API.",
+      "LLM pipeline with prompt and context management for accurate, low-latency replies.",
+      "Fully custom-coded, with no low-code tools like n8n.",
+    ],
+    stack: ["Node.js", "WhatsApp Business API", "LLM", "MongoDB"],
+    links: [],
   },
   {
     id: "edgy",
@@ -75,29 +207,12 @@ export const PROJECTS: Project[] = [
       "A customer-support ticket bot for Discord, built and deployed for a client. Members open a ticket and get a private channel with the support team; when it closes, a transcript is saved.",
     points: [
       "Dynamic channel creation for each ticket.",
-      "Real-time transcript generation.",
+      "Transcript generation when a ticket closes.",
       "Secure permission handling so only the right people see each ticket.",
-      "Persistent storage for logs and analytics.",
+      "Persistent logs and analytics.",
     ],
     stack: ["Node.js", "Discord.js", "MongoDB"],
     links: [{ label: "View on GitHub", url: "https://github.com/merodev-coder/Edgy-ticket", hot: true }],
-  },
-  {
-    id: "luxor",
-    file: "luxorandaswan.com.proj",
-    name: "Luxor and Aswan Travel",
-    kind: "Client website · Travel",
-    status: "live",
-    summary:
-      "The website of an Egyptian tour operator selling private Egypt tours, luxury Nile cruises and tailor-made trips. Visitors compare packages and cruise ships, then enquire through a custom-quote form or WhatsApp.",
-    points: [
-      "Package and cruise listing pages with prices, durations and highlights.",
-      "Destination pages for Egypt, Jordan, Dubai, Morocco, Oman, Turkey and African safaris.",
-      "Available in 7 languages: English, French, German, Spanish, Italian, Portuguese and Russian.",
-      "Built for conversion: tailor-made quote form, WhatsApp and Viber contact, guest reviews and TripAdvisor awards.",
-    ],
-    stack: ["Landing pages", "SEO", "Multilingual", "Lead generation"],
-    links: [{ label: "Visit live site", url: "https://www.luxorandaswan.com/", hot: true }],
   },
   {
     id: "imeo",
@@ -117,24 +232,6 @@ export const PROJECTS: Project[] = [
     links: [{ label: "Visit live site", url: "https://imeo-eg.net/", hot: true }],
   },
   {
-    id: "kimo",
-    file: "kimostore.net.proj",
-    name: "Kimo Store",
-    kind: "E-commerce · Electronics · Team project",
-    status: "live",
-    summary:
-      "A large online electronics store for the Egyptian market, selling computers, laptops, phones, home appliances, networking gear and CCTV systems, with showrooms in Cairo and Alexandria.",
-    points: [
-      "Catalogue with thousands of products, deep category menus, search, wishlist and compare.",
-      "English and Arabic storefront.",
-      "Hot-deals sections with discounts and countdowns, promo codes and installment options.",
-      "Runs on Shopify, with iOS and Android apps alongside the website.",
-      "Built by a team; I was one of the developers on it, not the sole author.",
-    ],
-    stack: ["Shopify", "E-commerce", "Bilingual EN / AR"],
-    links: [{ label: "Visit live site", url: "https://kimostore.net/", hot: true }],
-  },
-  {
     id: "malvin",
     file: "webmalvin.com.proj",
     name: "MALVIN",
@@ -145,27 +242,11 @@ export const PROJECTS: Project[] = [
     points: [
       "Arabic (right-to-left) storefront with category pages for t-shirts, hoodies, pants and shorts.",
       "Homepage with banners, featured categories, latest products and a brand story.",
-      "Return and exchange policy page and secure shipping information.",
+      "Return and exchange policy page and shipping information.",
       "Runs on Salla. Built by a team; I was one of the developers, not the sole author.",
     ],
     stack: ["Salla", "E-commerce", "Arabic (RTL)"],
     links: [{ label: "Visit live site", url: "https://webmalvin.com/", hot: true }],
-  },
-  {
-    id: "whatsapp-ai",
-    file: "whatsapp-ai-agent.proj",
-    name: "WhatsApp AI Agent",
-    kind: "AI customer service",
-    status: "private",
-    summary:
-      "A fully custom-coded AI agent (no low-code tools like n8n) that answers customer WhatsApp messages in real time. One deployment serves many companies, and each is trained with its own business knowledge.",
-    points: [
-      "Multi-tenant architecture: the agent can be trained and customised per client company.",
-      "Two-way messaging through the WhatsApp Business API.",
-      "LLM pipeline with prompt and context management for accurate, low-latency replies.",
-    ],
-    stack: ["Node.js", "WhatsApp Business API", "LLM", "MongoDB"],
-    links: [],
   },
   {
     id: "ultimate-bot",
@@ -186,23 +267,15 @@ export const PROJECTS: Project[] = [
 ];
 
 export const TECH: TechGroup[] = [
-  { group: "Frontend", level: 90, items: ["HTML5", "CSS3", "JavaScript (ES6+)", "React.js", "Tailwind CSS", "Responsive design"] },
+  { group: "Languages", items: ["TypeScript", "JavaScript (ES6+)", "Go", "HTML5", "CSS3"] },
+  { group: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "Responsive and RTL UI", "REST and WebSocket integration"] },
   {
-    group: "Backend & databases",
-    level: 88,
-    items: ["Node.js", "Express.js", "Go", "PHP", "SQL", "PostgreSQL", "MongoDB", "Mongoose", "Redis (Streams, caching, Pub/Sub)"],
+    group: "Backend",
+    items: ["Node.js", "Express", "Gin", "Fiber", "REST APIs", "WebSockets", "Webhooks", "JWT / OAuth", "Event-driven architecture", "Goroutines and channels"],
   },
-  { group: "AI & integrations", level: 80, items: ["LLM integration", "Embeddings", "Semantic search", "Prompt engineering", "WhatsApp Business API", "Discord API"] },
-  {
-    group: "Marketing & CMS",
-    level: 82,
-    items: ["WordPress", "HubSpot", "SEO", "Landing page optimisation", "Web analytics", "Email marketing", "WhatsApp Business API automation"],
-  },
-  {
-    group: "DevOps & infrastructure",
-    level: 78,
-    items: ["Docker", "Docker Compose", "Git", "GitHub", "Prometheus", "Grafana", "Performance optimisation", "Troubleshooting"],
-  },
+  { group: "Data and messaging", items: ["MongoDB", "PostgreSQL", "Redis (Streams, Pub/Sub, caching, distributed locking)"] },
+  { group: "DevOps and monitoring", items: ["Docker", "Docker Compose", "Prometheus", "Grafana", "Git", "GitHub"] },
+  { group: "Integrations", items: ["LLM integration", "WhatsApp Business API", "Discord API (Discord.js, DiscordGo, Eris)"] },
 ];
 
 /** Static (non-project) apps shown on the desktop, in display order. */
