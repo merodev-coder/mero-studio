@@ -5,7 +5,6 @@ import DesktopIcon from "./DesktopIcon";
 import WindowFrame from "./WindowFrame";
 import { useWindowManager } from "../state/WindowManagerContext";
 import { renderApp } from "../apps/registry";
-import Dot from "./Dot";
 import { ArrowUpRight } from "lucide-react";
 export default function Desktop({ moving, setMoving }: { moving: boolean; setMoving: (value:boolean)=>void }) {
   const { windows, openWindow, isTopWindow } = useWindowManager();
@@ -50,7 +49,6 @@ export default function Desktop({ moving, setMoving }: { moving: boolean; setMov
           Download CV ↓
         </a>
       </section>
-      <Dot moving={moving} />
       <div role="list" className="launchers">
         {DESKTOP_ORDER.map((id) => (
           <DesktopIcon
