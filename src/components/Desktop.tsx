@@ -31,8 +31,8 @@ export default function Desktop({ moving, setMoving }: { moving: boolean; setMov
         loop
         playsInline
         preload="none"
-        poster="/assets/rain.jpg"
-        src="/assets/rain.mp4"
+        poster="/assets/rain.jpg?v=4k"
+        src="/assets/rain.mp4?v=4k"
       />
       <section className="identity">
         <small>CAIRO, EG &nbsp; / &nbsp; OPEN TO REMOTE</small>
