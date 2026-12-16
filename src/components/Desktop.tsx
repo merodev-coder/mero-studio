@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { AnimatePresence } from "framer-motion";
 import { DESKTOP_ORDER, STATIC_APPS } from "../data";
 import DesktopIcon from "./DesktopIcon";
@@ -6,18 +6,15 @@ import WindowFrame from "./WindowFrame";
 import { useWindowManager } from "../state/WindowManagerContext";
 import { renderApp } from "../apps/registry";
 import Dot from "./Dot";
-import { Pause, Play, ArrowUpRight } from "lucide-react";
-export default function Desktop() {
+import { ArrowUpRight } from "lucide-react";
+export default function Desktop({ moving, setMoving }: { moving: boolean; setMoving: (value:boolean)=>void }) {
   const { windows, openWindow, isTopWindow } = useWindowManager();
   const desktopRef = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const [moving, setMoving] = useState(
-    () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
   useEffect(() => {
     if (moving) video.current?.play().catch(() => setMoving(false));
     else video.current?.pause();
-  }, [moving]);
+  }, [moving, setMoving]);
   return (
     <main
       aria-label="Desktop"
@@ -53,13 +50,6 @@ export default function Desktop() {
           Download CV ↓
         </a>
       </section>
-      <button
-        className="motion"
-        aria-label={moving ? "Pause wallpaper" : "Play wallpaper"}
-        onClick={() => setMoving(!moving)}
-      >
-        {moving ? <Pause size={16} /> : <Play size={16} />}
-      </button>
       <Dot moving={moving} />
       <div role="list" className="launchers">
         {DESKTOP_ORDER.map((id) => (

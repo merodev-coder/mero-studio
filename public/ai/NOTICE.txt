@@ -1,0 +1,1 @@
+MiniLM sentence embeddings, Apache-2.0. Quantized ONNX model and vocabulary from https://huggingface.co/Xenova/all-MiniLM-L6-v2, based on https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2. See LICENSE.txt.

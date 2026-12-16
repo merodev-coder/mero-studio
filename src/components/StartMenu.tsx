@@ -5,12 +5,14 @@ import { useWindowManager } from "../state/WindowManagerContext";
 import type { AppId } from "../types";
 
 interface Props {
+  moving: boolean;
+  onToggleMotion: () => void;
   open: boolean;
   onClose: () => void;
   onRestart: () => void;
 }
 
-export default function StartMenu({ open, onClose, onRestart }: Props) {
+export default function StartMenu({ moving, onToggleMotion, open, onClose, onRestart }: Props) {
   const { openWindow } = useWindowManager();
 
   const handleOpen = (id: AppId) => {
@@ -76,7 +78,10 @@ export default function StartMenu({ open, onClose, onRestart }: Props) {
             ))}
           </ul>
 
-          <div className="flex justify-end border-t border-edge p-2">
+          <div className="flex justify-between border-t border-edge p-2">
+            <button type="button" onClick={onToggleMotion} className="px-3 text-xs hover:text-accent">
+              {moving ? "Pause motion" : "Resume motion"}
+            </button>
             <button
               type="button"
               onClick={onRestart}

@@ -9,6 +9,7 @@ import {
 } from "./state/WindowManagerContext";
 
 function Shell() {
+  const [moving, setMoving] = useState(() => !matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [startOpen, setStartOpen] = useState(false);
   const { windows, closeWindow } = useWindowManager();
   useEffect(() => {
@@ -56,9 +57,11 @@ function Shell() {
 
   return (
     <>
-      <Desktop />
+      <Desktop moving={moving} setMoving={setMoving} />
       <Effects />
       <StartMenu
+        moving={moving}
+        onToggleMotion={() => setMoving(value => !value)}
         open={startOpen}
         onClose={() => setStartOpen(false)}
         onRestart={restart}

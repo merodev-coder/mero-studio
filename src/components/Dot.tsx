@@ -1,231 +1,209 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Send, X } from "lucide-react";
-import { PROFILE, PROJECTS, EDUCATION, TECH } from "../data";
-
-const decline = "Sorry, the question isn’t about Ammar.";
-const topics: [string, string][] = [
-  [
-    "email address mail contact hire reach phone number touch call message",
-    PROFILE.email + " · " + PROFILE.phone,
-  ],
-  ["github repositories repos", PROFILE.github],
-  ["linkedin", PROFILE.linkedin],
-  [
-    "resume cv download",
-    "Use Download CV on the desktop for Ammar’s one-page résumé.",
-  ],
-  [
-    "lives live based location from remote available availability city located egypt cairo",
-    "Ammar is based in Cairo, Egypt and is open to remote work.",
-  ],
-  [
-    "education degree school university college studying study studied graduation graduate",
-    EDUCATION.degree + " · " + EDUCATION.school + " · " + EDUCATION.period,
-  ],
-  ["speak spoken english arabic", "Ammar speaks native Arabic and B2 English."],
-  [
-    "probot discord",
-    "Ammar spent one year as a backend developer at ProBot. He designed the database schema and built Node.js APIs for the bot and dashboard using Eris.",
-  ],
-  [
-    "freelance freelancer company studio business founder",
-    "Ammar has run his own freelance studio for six months. Before ProBot, he freelanced for eight months.",
-  ],
-  [
-    "experience experiences works worked history career years long jobs background employment",
-    "Ammar has 2+ years of experience, including eight months freelancing, a year in backend development at ProBot and six months running his own studio.",
-  ],
-  [
-    "skills skill stack tech technologies tools languages frameworks programming api apis code coding javascript typescript python linux postgresql sql react mongodb next node html css tailwind js ts databases know use uses",
-    TECH.map((t) => t.group + " — " + t.items.join(", ")).join(". "),
-  ],
-  [
-    "projects project portfolio websites apps built build made show examples work",
-    "Ammar shipped Rookn solo in 34 days and helped build Kimo Store. Open Selected work for " +
-      PROJECTS.length +
-      " projects, including five open-source customizations.",
-  ],
-  [
-    "ammar altanany name about role developer engineer job introduction introduce",
-    "Ammar Altanany is a full-stack engineer in Cairo. He builds Node.js backends and React applications and runs his own studio.",
-  ],
-];
-const fillers = new Set(
-  "what who where how when which why is s are can could would do does did has have had be in at on of for with to as the a an his he him you your me tell give share more please and i get much any there kind current currently professional software development full stack backend frontend main best previous past hi hello hey it specializing specialize specializes proficient good using used part contribute contributed been doing some like list example many building companies clients start working place fullstack end back front strong strongest primary".split(
-    " ",
-  ),
-);
-const projects = PROJECTS.filter((p) => p.id !== "probot");
-const words = (s: string): string[] =>
-  s.toLowerCase().match(/[a-z0-9]+/g) ?? [];
-const tags = topics.map(([keys]) => keys.split(" "));
-const allowed = new Set([
-  ...tags.flat(),
-  ...projects.flatMap((p) => words(p.name)),
-  ...fillers,
-]);
-
-// The model can select a topic only. Never display generated text.
-type LocalModel = {
-  availability(): Promise<string>;
-  create(): Promise<{ prompt(text: string): Promise<string>; destroy(): void }>;
-};
-export async function answer(input: string) {
-  const tokens = words(input);
-  if (
-    /^(who is (he|this)|tell me about (him|yourself)|what does (he|ammar) do|what do you do|introduce yourself)[?.!]*$/i.test(
-      input,
-    )
-  )
-    return topics[topics.length - 1][1];
-  if (
-    !tokens.length ||
-    tokens.some((w) => !allowed.has(w)) ||
-    /[^a-z0-9 .’'?!,-]/i.test(input)
-  )
-    return decline;
-  const project = projects.find((p) =>
-    words(p.name).every((w) => tokens.includes(w)),
-  );
-  if (project)
-    return project.name + " · " + project.kind + ". " + project.summary;
-  if (
-    tokens.every((w) => fillers.has(w) || w === "ammar") &&
-    !/who|about|^ammar$/i.test(input)
-  )
-    return decline;
-  const candidates = tags.flatMap((keys, i) =>
-    keys.some((k) => tokens.includes(k)) ? [i] : [],
-  );
-  if (!candidates.length) return decline;
-  if (
-    !tokens.some((t) =>
-      [
-        "ammar",
-        "altanany",
-        "he",
-        "his",
-        "him",
-        "your",
-        "you",
-        "probot",
-      ].includes(t),
-    ) &&
-    tokens.length > 5
-  )
-    return decline;
-  if (
-    /^(what is|who is|how to|what['’]s|how do) /i.test(input) &&
-    !/ammar|altanany|his |your |probot|\b(he|him|you|contact)\b/i.test(input)
-  )
-    return decline;
-  const priority = [
-    "speak",
-    "remote",
-    "probot",
-    "projects",
-    "skills",
-    "experience",
-    "contact",
-  ].find((tag) => tokens.includes(tag));
-  if (priority && candidates.length > 1)
-    return topics[tags.findIndex((group) => group.includes(priority))][1];
-  const fallback = topics[candidates[0]][1];
-  const model = (window as Window & { LanguageModel?: LocalModel })
-    .LanguageModel;
-  if (!model) return fallback;
-  async function classify(api: LocalModel) {
-    if ((await api.availability()) !== "available") return fallback;
-    const session = await api.create();
-    try {
-      const selection = await session.prompt(
-        "Choose the topic of this portfolio question about Ammar. Reply with only its numeric ID, or -1 for unrelated questions. " +
-          candidates.map((i) => i + " " + topics[i][0]).join(" | ") +
-          " Question: " +
-          input,
-      );
-      if (selection.trim() === "-1") return decline;
-      const id = Number(selection.trim());
-      return candidates.includes(id) ? topics[id][1] : fallback;
-    } finally {
-      session.destroy();
-    }
-  }
-  return Promise.race([
-    classify(model).catch(() => fallback),
-    new Promise<string>((resolve) => setTimeout(() => resolve(fallback), 3000)),
-  ]);
-}
+import { answer, warm, decline } from "../dotAnswers";
 
 export default function Dot({ moving }: { moving: boolean }) {
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const [reply, setReply] = useState(
-    "I’m Dot. Ask me about Ammar’s work, skills or experience.",
-  );
-  const [busy, setBusy] = useState(false);
-  async function ask(q: string) {
-    if (!q.trim() || busy) return;
+  const [open, setOpen] = useState(false),
+    [busy, setBusy] = useState(false);
+  const [input, setInput] = useState(""),
+    [reply, setReply] = useState("I’m Dot. Ask me about Ammar!"),
+    [count, setCount] = useState(100);
+  const [loaded, setLoaded] = useState(false);
+  const canvas = useRef<HTMLCanvasElement>(null),
+    field = useRef<HTMLInputElement>(null),
+    bubble = useRef<HTMLParagraphElement>(null);
+  const previous = useRef(""),
+    motion = useRef({ moving, open, busy });
+  motion.current.moving = moving;
+  motion.current.open = open;
+  motion.current.busy = busy;
+  useEffect(() => {
+    let disposed = false,
+      stop: (() => void) | undefined;
+    import("./cat")
+      .then(({ mountCat }) => {
+        if (!disposed && canvas.current) {
+          stop = mountCat(canvas.current, motion.current);
+          setLoaded(true);
+        }
+      })
+      .catch(() => setLoaded(false));
+    return () => {
+      disposed = true;
+      stop?.();
+    };
+  }, []);
+  useEffect(() => {
+    if (open) {
+      warm();
+      field.current?.focus();
+    }
+  }, [open]);
+  useEffect(() => {
+    if (!open || busy || count >= reply.length) return;
+    if (!moving) {
+      setCount(reply.length);
+      return;
+    }
+    const timer = setTimeout(() => setCount((n) => n + 1), 18);
+    return () => clearTimeout(timer);
+  }, [reply, count, open, busy, moving]);
+  useEffect(() => {
+    if (bubble.current) bubble.current.scrollTop = bubble.current.scrollHeight;
+  }, [count]);
+  async function ask() {
+    if (!input.trim() || busy) return;
+    const question = input.trim();
     setBusy(true);
-    setQuery("");
+    setInput("");
+    field.current?.focus();
     try {
-      setReply(await answer(q.trim()));
+      const [a] = await Promise.all([
+        answer(question, previous.current),
+        new Promise((r) => setTimeout(r, 700)),
+      ]);
+      previous.current = a.topic;
+      setReply(a.text);
+      setCount(0);
+    } catch {
+      setReply(decline);
+      setCount(0);
     } finally {
       setBusy(false);
     }
   }
-  if (!open)
-    return (
-      <button
-        className={"dot " + (moving ? "wander" : "")}
-        onClick={() => setOpen(true)}
-        aria-label="Ask Dot"
-      >
-        <i />
-        Ask Dot
-      </button>
-    );
   return (
-    <aside
-      className="chat"
+    <div
+      className={"cat-stage " + (open ? "talking" : moving ? "wander" : "")}
       onKeyDown={(e) => {
-        if (e.key === "Escape") {
+        if (e.key === "Escape" && open) {
           e.stopPropagation();
           setOpen(false);
         }
       }}
     >
-      <header>
-        <i />
-        Dot · Portfolio assistant
-        <button aria-label="Close Dot" onClick={() => setOpen(false)}>
-          <X size={18} />
-        </button>
-      </header>
-      <p aria-live="polite">{busy ? "Thinking…" : reply}</p>
-      {["Experience", "Projects", "Skills", "Contact"].map((q) => (
-        <button key={q} disabled={busy} onClick={() => ask(q)}>
-          {q}
-        </button>
-      ))}
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          ask(query);
-        }}
+      <button
+        className="dot"
+        onClick={() => setOpen(!open)}
+        aria-label={open ? "Hide conversation" : "Ask Dot"}
+        aria-expanded={open}
+        title="Ask Dot about Ammar"
       >
-        <input
-          autoFocus
-          maxLength={180}
-          aria-label="Ask about Ammar"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Ask about Ammar…"
+        <canvas
+          ref={canvas}
+          className={loaded ? "" : "invisible"}
+          aria-hidden="true"
         />
-        <button aria-label="Send" disabled={busy}>
-          <Send size={18} />
-        </button>
-      </form>
-    </aside>
+        {!loaded && <Companion />}
+      </button>
+      {open && (
+        <aside className="manga" aria-label="Dot">
+          <button
+            className="close-dot"
+            aria-label="Close Dot"
+            onClick={() => setOpen(false)}
+          >
+            <X size={17} />
+          </button>
+          {busy ? (
+            <div className="thinking" role="status" aria-label="Thinking">
+              <i />
+              <i />
+              <i />
+            </div>
+          ) : (
+            <>
+              <p ref={bubble} onClick={() => setCount(reply.length)}>
+                <span aria-hidden="true">{reply.slice(0, count)}</span>
+                <span className="sr-only" aria-live="polite">
+                  {reply}
+                </span>
+              </p>
+            </>
+          )}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              ask();
+            }}
+          >
+            <input
+              ref={field}
+              maxLength={200}
+              placeholder="Ask about Ammar…"
+              aria-label="Ask about Ammar"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+            />
+            <button aria-label="Send" disabled={busy || !input.trim()}>
+              <Send size={17} />
+            </button>
+          </form>
+        </aside>
+      )}
+    </div>
+  );
+}
+
+function Companion() {
+  return (
+    <svg className="companion" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <linearGradient id="fur" x2=".25" y2="1">
+          <stop stopColor="#52596a" />
+          <stop offset="1" stopColor="#171923" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="48" cy="93" rx="32" ry="4" fill="#020309" opacity=".72" />
+      <g
+        fill="url(#fur)"
+        stroke="#c1cad9"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      >
+        <path
+          className="tail"
+          d="M57 78Q77 81 78 68C79 54 97 57 90 68Q86 89 57 86Z"
+        />
+        <path className="step" d="M31 74L28 86Q18 96 41 92L45 75Z" />
+        <path className="step opposite" d="M49 75L53 91Q76 96 65 85L62 74Z" />
+        <path d="M32 52Q24 66 28 80Q46 88 65 79L60 51Z" />
+        <path className="arm" d="M31 58Q8 67 20 76Q28 79 35 62" />
+        <path className="arm opposite" d="M61 58Q83 68 71 77Q63 78 56 64" />
+        <path
+          fill="#af1228"
+          stroke="#ff6473"
+          d="M56 53Q72 56 93 42L88 53L98 55Q74 65 56 59Z"
+        />
+        <path
+          fill="#ed3345"
+          stroke="#ff7b82"
+          d="M24 49L65 48L64 59L37 70L32 60L24 58Z"
+        />
+        <g className="head">
+          <path d="M16 31L15 8Q16 3 34 17Q46 13 57 17Q75 3 76 8L75 32C86 69 3 69 16 31Z" />
+          <path
+            fill="#ff747b"
+            stroke="none"
+            d="M20 14L29 21L21 25ZM71 14L62 21L70 25Z"
+          />
+          <path
+            fill="#0a0b14"
+            stroke="#727b8c"
+            d="M21 39Q21 27 45 29Q69 27 69 39Q68 54 45 53Q22 54 21 39Z"
+          />
+          <g className="eyes" fill="#fff9e9" stroke="none">
+            <ellipse cx="34" cy="40" rx="3.6" ry="6.2" />
+            <ellipse cx="56" cy="40" rx="3.6" ry="6.2" />
+          </g>
+          <path
+            fill="none"
+            strokeLinecap="round"
+            d="M41 46Q43 49 45 46Q47 49 49 46M13 42L6 40M14 46L7 48M77 42L84 40M76 46L83 48"
+          />
+          <path fill="#ff485c" stroke="none" d="M45 17L49 23L45 28L41 23Z" />
+        </g>
+      </g>
+    </svg>
   );
 }

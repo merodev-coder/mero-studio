@@ -112,10 +112,7 @@ main:before {
   pointer-events: none;
 }
 .identity,
-.motion,
-.launchers,
-.dot,
-.chat {
+.launchers {
   position: absolute;
   z-index: 2;
 }
@@ -154,10 +151,7 @@ main:before {
   color: #e1e4ec;
 }
 .identity button,
-.identity a,
-.motion,
-.dot,
-.chat > button {
+.identity a {
   background: #14171ebf;
   backdrop-filter: blur(16px);
   border: 1px solid #ffffff40;
@@ -177,17 +171,10 @@ main:before {
   border-color: #dc4953;
 }
 .identity button:hover,
-.identity a:hover,
-.motion:hover,
-.dot:hover,
-.chat > button:hover {
+.identity a:hover {
   background: #94212b;
 }
-.motion {
-  bottom: 22px;
-  left: 6%;
-  padding: 12px;
-}
+
 .launchers {
   display: grid;
   grid-template-rows: repeat(4, 1fr);
@@ -221,103 +208,6 @@ main:before {
   text-shadow:
     0 1px 5px #000,
     0 1px 2px #000;
-}
-.dot,
-.chat {
-  bottom: 20px;
-  right: 3%;
-  box-shadow: 0 14px 40px #0005;
-}
-.dot {
-  font-weight: 600;
-  padding: 9px 16px 9px 9px;
-}
-.dot i,
-.chat i {
-  display: block;
-  width: 38px;
-  height: 34px;
-  background: linear-gradient(#fafafa, #9199a6);
-  border-radius: 48% 48% 42% 42%;
-  padding: 7px 4px;
-  box-shadow: 0 0 16px #f2556538;
-}
-.dot i:before,
-.chat i:before {
-  content: "";
-  display: block;
-  height: 20px;
-  border-radius: 12px;
-  background:
-    radial-gradient(ellipse 2px 4px at 35% 50%, #ff7376 85%, transparent),
-    radial-gradient(ellipse 2px 4px at 65% 50%, #ff7376 85%, transparent),
-    #11151e;
-}
-.wander {
-  animation: roam 22s ease-in-out infinite;
-}
-.wander:hover,
-.wander:focus {
-  animation-play-state: paused;
-}
-@keyframes roam {
-  0%,
-  15%,
-  95%,
-  100% {
-    transform: none;
-  }
-  40%,
-  50% {
-    transform: translate(-27vw, -4vh);
-  }
-  70% {
-    transform: translate(-12vw, -1vh);
-  }
-}
-.chat {
-  width: min(350px, 94%);
-  background: #12141af5;
-  backdrop-filter: blur(20px);
-  border: 1px solid #ffffff35;
-  border-radius: 22px;
-  padding: 16px;
-  font-size: 14px;
-  max-height: 92%;
-  overflow: auto;
-  z-index: 4500;
-}
-.chat header,
-.chat form {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-.chat header button {
-  margin-left: auto;
-}
-.chat p {
-  margin: 18px 0;
-  overflow-wrap: anywhere;
-}
-.chat > button {
-  font-size: 12px;
-  padding: 5px 7px;
-  margin: 0 3px 4px 0;
-}
-.chat form {
-  margin-top: 12px;
-  background: #080a10;
-  border-radius: 12px;
-  padding: 10px;
-}
-.chat input {
-  min-width: 0;
-  flex: 1;
-  background: none;
-}
-.chat form button {
-  color: #ff8186;
 }
 @media (max-width: 800px), (max-height: 550px) {
   .identity {
@@ -392,11 +282,191 @@ main:before {
     padding: 4px;
     border-radius: 7px;
   }
-  .motion,
-  .dot {
-    bottom: 6px;
+}
+.cat-stage {
+  position: absolute;
+  z-index: 3;
+  right: 4%;
+  bottom: 4px;
+  width: clamp(90px, 9vw, 124px);
+  aspect-ratio: 1;
+}
+.cat-stage.talking {
+  z-index: 4500;
+}
+.dot,
+.dot canvas,
+.dot .companion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dot {
+  filter: drop-shadow(0 5px 5px #0009);
+}
+.dot:hover {
+  filter: drop-shadow(0 0 7px #fd6c7666);
+}
+.wander {
+  animation: patrol 24s linear infinite;
+}
+.wander:is(:hover, :focus-within) {
+  animation-play-state: paused;
+}
+@keyframes patrol {
+  50% {
+    transform: translateX(-64vw);
   }
-  .wander {
+}
+.manga {
+  position: absolute;
+  right: 0;
+  bottom: 104%;
+  width: min(344px, 92vw);
+  color: #141420;
+  background: #fffef6;
+  border: 3px solid #0a0a10;
+  border-radius: 36px 40px 32px 42px;
+  box-shadow:
+    4px 5px #101018,
+    0 12px 44px #0006;
+  padding: 22px 20px 17px;
+  isolation: isolate;
+}
+.manga:before,
+.manga:after {
+  content: "";
+  position: absolute;
+  bottom: -28px;
+  right: 14%;
+  width: 42px;
+  height: 30px;
+  background: #0a0a10;
+  clip-path: polygon(0 0, 94% 100%, 64% 0);
+}
+.manga:after {
+  bottom: -21px;
+  background: #fffef6;
+  right: calc(14% + 3px);
+  width: 35px;
+  height: 24px;
+}
+.manga p {
+  font:
+    700 16px/1.45 "Trebuchet MS",
+    sans-serif;
+  max-height: min(34dvh, 220px);
+  min-height: 54px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding-right: 10px;
+  margin: 0;
+  cursor: text;
+}
+.close-dot {
+  position: absolute;
+  right: 4px;
+  top: -9px;
+  background: #14141a;
+  border-radius: 50%;
+  padding: 6px;
+  color: white;
+}
+.manga form {
+  display: flex;
+  gap: 6px;
+  border-top: 2px dashed #bdb9b2;
+  padding-top: 12px;
+  margin-top: 14px;
+}
+.manga input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  color: #141420;
+  font: 16px Arial;
+}
+.manga input::placeholder {
+  color: #676470;
+}
+.manga form button {
+  border-radius: 50%;
+  padding: 9px;
+  background: #ad2336;
+  color: white;
+}
+.manga form button:disabled {
+  background: #48464e;
+}
+.thinking {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 54px;
+  gap: 8px;
+}
+.thinking i,
+.manga:has(.thinking):before,
+.manga:has(.thinking):after {
+  border: 2px solid #11111a;
+  background: #fffef6;
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  animation: ponder 0.85s ease-in-out infinite alternate;
+}
+.thinking i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.thinking i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.manga:has(.thinking):before,
+.manga:has(.thinking):after {
+  clip-path: none;
+  animation: none;
+  bottom: -16px;
+  width: 21px;
+  height: 21px;
+  right: 18%;
+}
+.manga:has(.thinking):after {
+  bottom: -28px;
+  right: 15%;
+  width: 12px;
+  height: 12px;
+}
+@keyframes ponder {
+  to {
+    transform: translateY(-8px);
+    background: #17171f;
+  }
+}
+@media (max-width: 800px), (max-height: 550px) {
+  .cat-stage {
+    width: 76px;
+    bottom: 1px;
+  }
+  .manga {
+    bottom: 115%;
+  }
+}
+@media (max-height: 630px) {
+  .cat-stage {
+    width: 60px;
+  }
+  .manga {
+    padding: 12px 17px;
+  }
+  .manga p {
+    max-height: 22dvh;
+    min-height: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wander,
+  .thinking i {
     animation: none;
   }
 }
