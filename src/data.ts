@@ -1,63 +1,53 @@
-import type { Profile, Project, TechGroup, StaticAppId, AppMeta, ExperienceItem } from "./types";
+import type {
+  Profile,
+  Project,
+  TechGroup,
+  StaticAppId,
+  AppMeta,
+  ExperienceItem,
+} from "./types";
 
 export const PROFILE: Profile = {
   name: "Ammar Altanany",
   role: "Full-stack software engineer",
-  stackLine: "MERN, Next.js, Node.js, Go",
+  stackLine: "TypeScript, Node.js, Next.js, MongoDB",
   city: "Cairo, Egypt (open to remote)",
   site: "https://mero-studio.vercel.app",
-  email: "merodev1310@gmail.com",
+  email: "merodev2099@gmail.com",
   phone: "+20 101 704 4628",
-  github: "https://github.com/merodev-coder",
+  github: "https://github.com/merodev2099-tech",
   linkedin: "https://www.linkedin.com/in/ammar-altanany-8642a9309/",
   cv: "/assets/Ammar_Altanany_CV.pdf",
 };
 
 export const SUMMARY =
-  "Full-stack engineer with 5+ years of experience across Probot, Loolify and freelance work. Spent 3 years on Probot, a Discord bot used in 10M+ servers, owning its database and APIs. Builds with MERN, Next.js and Go; built Rookn solo in 34 days.";
+  "I’m a full-stack engineer based in Cairo with 2+ years of experience. I spent a year building backend APIs and designing databases at ProBot. Today I run my own freelance studio.";
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    title: "Full-Stack Developer",
-    company: "Loolify",
-    period: "Aug 2025 – Present",
-    note: "Remote",
+    title: "Founder & Full-Stack Developer",
+    company: "Independent studio",
+    period: "6 months",
     points: [
-      "Built and shipped Rookn (rookn.app) solo in 34 days: an Arabic-first web app with a right-to-left interface where students keep certificates, official papers and CVs in searchable folders and tags, private to each user. Stack: Next.js, Node.js, Express, MongoDB.",
-      "Designed an offline-first flow: changes are saved on the device first and synced when the connection returns, across phone and desktop, with full Excel export and restore.",
-      "Implemented secure sign-in with hashed passwords plus Google and Discord OAuth.",
-      "Built Kimo Store (kimostore.net), Mar 2026 – Present: a bilingual English/Arabic Shopify storefront with 5,500+ products, search, wishlist, product compare and installment options.",
-    ],
-  },
-  {
-    title: "Full-Stack Developer",
-    company: "Probot (Discord Bot)",
-    period: "May 2023 – May 2025",
-    note: "Remote",
-    points: [
-      "Built the connection between the Next.js website and dashboard, the backend and the Discord bot, on a product used in 10M+ servers.",
-      "Continued to own the database structure and all the APIs that the website, the dashboard and the bot depend on.",
-      "Built website and dashboard interfaces with Next.js, React and Tailwind CSS, using Radix UI for accessible components and AOS for animations.",
+      "Run my own freelance development business, delivering React and Node.js projects from requirements through deployment.",
     ],
   },
   {
     title: "Backend Developer",
-    company: "Probot (Discord Bot)",
-    period: "May 2022 – May 2023",
-    note: "Remote",
+    company: "ProBot",
+    period: "1 year",
     points: [
-      "Designed the database structure for a Discord bot used in 10M+ servers.",
-      "Built the backend APIs for the bot and the dashboard with Node.js and Eris (Discord API).",
+      "Designed the database schema for the Discord bot.",
+      "Built Node.js APIs for the bot and dashboard using Eris to integrate with Discord.",
     ],
   },
   {
-    title: "Freelance Full-Stack Developer",
+    title: "Full-Stack Developer",
     company: "Freelance",
-    period: "Mar 2021 – Apr 2022",
-    note: "Remote",
+    period: "8 months",
     points: [
-      "Shipped a support-ticket bot for a client (Node.js, Discord.js, MongoDB) with dynamic channel creation, transcript generation, secure permission handling, and persistent logs and analytics.",
-      "Delivered client products end-to-end with React and Node.js/Express, including authentication, REST APIs, MongoDB schemas and deployment.",
+      "Built a Discord ticketing bot with private channels, transcripts and persistent logs.",
+      "Delivered React applications with Express APIs, authentication and MongoDB.",
     ],
   },
 ];
@@ -76,10 +66,109 @@ export const LANGUAGES = [
 
 export const PROJECTS: Project[] = [
   {
+    id: "resolve",
+    name: "Resolve",
+    file: "Resolve.proj",
+    kind: "Open-source customization",
+    status: "repo",
+    summary:
+      "Self-hosted support desk with email ticketing, automations and a customer portal.",
+    points: [
+      "I maintain this customization of Open HelpDesk. See CUSTOMIZATION.md in the repository for credits and changes.",
+    ],
+    stack: ["REST API", "MCP"],
+    links: [
+      {
+        label: "View on GitHub",
+        url: "https://github.com/merodev2099-tech/Resolve",
+        hot: true,
+      },
+    ],
+  },
+  {
+    id: "watchtower",
+    name: "Watchtower",
+    file: "Watchtower.proj",
+    kind: "Open-source customization",
+    status: "repo",
+    summary:
+      "Self-hosted service monitoring with HTTP checks and incident tracking.",
+    points: [
+      "I maintain this customization of Uptime. See CUSTOMIZATION.md in the repository for credits and changes.",
+    ],
+    stack: ["Node.js", "Express", "SQLite"],
+    links: [
+      {
+        label: "View on GitHub",
+        url: "https://github.com/merodev2099-tech/Watchtower",
+        hot: true,
+      },
+    ],
+  },
+  {
+    id: "sentinel",
+    name: "Sentinel",
+    file: "Sentinel.proj",
+    kind: "Open-source customization",
+    status: "repo",
+    summary:
+      "Security dashboard for simulated events, threat detection and incident case management.",
+    points: [
+      "I maintain this customization of SIEM Dashboard. See CUSTOMIZATION.md in the repository for credits and changes.",
+    ],
+    stack: ["React", "Node.js"],
+    links: [
+      {
+        label: "View on GitHub",
+        url: "https://github.com/merodev2099-tech/Sentinel",
+        hot: true,
+      },
+    ],
+  },
+  {
+    id: "pulse",
+    name: "Pulse",
+    file: "Pulse.proj",
+    kind: "Open-source customization",
+    status: "repo",
+    summary: "TypeScript-configured uptime checks and public status pages.",
+    points: [
+      "I maintain this customization of Pongo. See CUSTOMIZATION.md in the repository for credits and changes.",
+    ],
+    stack: ["TypeScript", "Next.js", "React"],
+    links: [
+      {
+        label: "View on GitHub",
+        url: "https://github.com/merodev2099-tech/pulse",
+        hot: true,
+      },
+    ],
+  },
+  {
+    id: "aegis",
+    name: "Aegis",
+    file: "Aegis.proj",
+    kind: "Open-source customization",
+    status: "repo",
+    summary:
+      "Searchable simulated logs, detection rules and alerts for security training.",
+    points: [
+      "I maintain this customization of SIEM Security Dashboard. See CUSTOMIZATION.md in the repository for credits and changes.",
+    ],
+    stack: ["SIEM", "Log analysis"],
+    links: [
+      {
+        label: "View on GitHub",
+        url: "https://github.com/merodev2099-tech/aegis",
+        hot: true,
+      },
+    ],
+  },
+  {
     id: "rookn",
     file: "Rookn.proj",
     name: "Rookn",
-    kind: "Arabic-first web app · Loolify",
+    kind: "Arabic-first web app",
     status: "live",
     summary:
       "An Arabic-first web app with a right-to-left interface where students keep certificates, official papers and CVs in searchable folders and tags, private to each user. I built and shipped it solo in 34 days.",
@@ -96,7 +185,7 @@ export const PROJECTS: Project[] = [
     id: "kimo",
     file: "kimostore.net.proj",
     name: "Kimo Store",
-    kind: "E-commerce · Electronics · Loolify",
+    kind: "E-commerce · Electronics",
     status: "live",
     summary:
       "A bilingual English/Arabic Shopify storefront for a large Egyptian electronics retailer, with 5,500+ products, selling computers, laptops, phones, home appliances, networking gear and CCTV systems.",
@@ -107,61 +196,20 @@ export const PROJECTS: Project[] = [
       "Built by a team; I was one of the developers on it, not the sole author. In development since Mar 2026.",
     ],
     stack: ["Shopify", "E-commerce", "Bilingual EN / AR"],
-    links: [{ label: "Visit live site", url: "https://kimostore.net/", hot: true }],
+    links: [
+      { label: "Visit live site", url: "https://kimostore.net/", hot: true },
+    ],
   },
   {
     id: "probot",
     file: "Probot.proj",
     name: "Probot",
-    kind: "Discord bot · 3 years",
+    kind: "Discord bot · 1 year",
     status: "private",
-    summary:
-      "A Discord bot used in 10M+ servers. I joined as a backend developer in May 2022, moved to full-stack in May 2023, and stayed until May 2025, owning its database and APIs.",
-    points: [
-      "Designed the database structure for a bot used in 10M+ servers.",
-      "Built the backend APIs for the bot and the dashboard with Node.js and Eris (Discord API).",
-      "Built the connection between the Next.js website and dashboard, the backend and the bot.",
-      "Built website and dashboard interfaces with Next.js, React and Tailwind CSS, using Radix UI for accessible components and AOS for animations.",
-    ],
-    stack: ["Node.js", "Eris", "Next.js", "React", "Tailwind CSS", "Radix UI", "Database design"],
+    summary: "Backend developer for ProBot.",
+    points: EXPERIENCE[1].points,
+    stack: ["Node.js", "Eris", "Database design"],
     links: [],
-  },
-  {
-    id: "goflow",
-    file: "GoFlow.proj",
-    name: "GoFlow",
-    kind: "Distributed task queue",
-    status: "repo",
-    summary:
-      "An asynchronous job-processing engine written in Go. You send a job over a REST API, and a pool of workers runs it, retries it if it fails, and reports on it. Several instances can run side by side without processing the same job twice.",
-    points: [
-      "Goroutines, channels and context cancellation, with a worker pool that scales up and down based on live queue depth and latency.",
-      "Redis distributed locking (SET NX PX) and deduplication prevent duplicate execution across service instances.",
-      "Exponential-backoff retries with jitter, a dead-letter queue, and panic recovery that never crashes the host process.",
-      "Versioned REST API (/api/v1) with API-key auth, health and readiness probes, delayed jobs, and manual replay of dead-lettered jobs.",
-      "PostgreSQL audit log, 7 Prometheus metrics and a 6-panel Grafana dashboard for latency, errors and worker utilization.",
-      "One command starts the whole stack (app, Redis, Postgres, Prometheus, Grafana) with Docker Compose.",
-    ],
-    stack: ["Go", "Redis", "PostgreSQL", "Gin / Fiber", "Docker", "Prometheus", "Grafana"],
-    links: [{ label: "View on GitHub", url: "https://github.com/merodev-coder/GoFlow", hot: true }],
-  },
-  {
-    id: "discordguard",
-    file: "DiscordGuard-Core.proj",
-    name: "DiscordGuard-Core",
-    kind: "Event-driven security bot",
-    status: "repo",
-    summary:
-      "A Discord security bot that spots raids, scam messages and phishing links in real time. Event intake and event processing are split into two services, so heavy traffic can't stall the bot's connection to Discord.",
-    points: [
-      "Events are ingested into Redis Streams in under 1 ms and processed in consumer-group worker pools, which prevents gateway heartbeat drops under heavy load.",
-      "Three protection layers: a Redis rolling-window rate limiter, a Levenshtein-based link resolver, and an embedding-based AI scanner with a regex fallback.",
-      "Raid protection detects machine-speed admin actions and triggers an automatic lockdown.",
-      "Every action is logged permanently to MongoDB, with per-server thresholds, whitelists and daily stats.",
-      "Zod-validated config, graceful shutdown, Vitest tests, Docker Compose and a Turborepo monorepo.",
-    ],
-    stack: ["TypeScript", "Node.js", "Discord.js", "Redis Streams", "MongoDB", "Zod", "Vitest", "Docker"],
-    links: [{ label: "View on GitHub", url: "https://github.com/merodev-coder/DiscordGuard-Core", hot: true }],
   },
   {
     id: "luxor",
@@ -178,7 +226,13 @@ export const PROJECTS: Project[] = [
       "Destination pages for Egypt, Jordan, Dubai, Morocco, Oman, Turkey and African safaris.",
     ],
     stack: ["Multilingual", "Landing pages", "SEO", "WhatsApp"],
-    links: [{ label: "Visit live site", url: "https://www.luxorandaswan.com/", hot: true }],
+    links: [
+      {
+        label: "Visit live site",
+        url: "https://www.luxorandaswan.com/",
+        hot: true,
+      },
+    ],
   },
   {
     id: "whatsapp-ai",
@@ -198,23 +252,6 @@ export const PROJECTS: Project[] = [
     links: [],
   },
   {
-    id: "edgy",
-    file: "Edgy-Ticket.proj",
-    name: "Edgy-Ticket",
-    kind: "Support ticket bot · Freelance",
-    status: "repo",
-    summary:
-      "A customer-support ticket bot for Discord, built and deployed for a client. Members open a ticket and get a private channel with the support team; when it closes, a transcript is saved.",
-    points: [
-      "Dynamic channel creation for each ticket.",
-      "Transcript generation when a ticket closes.",
-      "Secure permission handling so only the right people see each ticket.",
-      "Persistent logs and analytics.",
-    ],
-    stack: ["Node.js", "Discord.js", "MongoDB"],
-    links: [{ label: "View on GitHub", url: "https://github.com/merodev-coder/Edgy-ticket", hot: true }],
-  },
-  {
     id: "imeo",
     file: "imeo-eg.net.proj",
     name: "IMEO Engineering",
@@ -229,7 +266,9 @@ export const PROJECTS: Project[] = [
       "Runs on WordPress so the team can update content themselves.",
     ],
     stack: ["WordPress", "Corporate site", "Content workflow"],
-    links: [{ label: "Visit live site", url: "https://imeo-eg.net/", hot: true }],
+    links: [
+      { label: "Visit live site", url: "https://imeo-eg.net/", hot: true },
+    ],
   },
   {
     id: "malvin",
@@ -246,7 +285,9 @@ export const PROJECTS: Project[] = [
       "Runs on Salla. Built by a team; I was one of the developers, not the sole author.",
     ],
     stack: ["Salla", "E-commerce", "Arabic (RTL)"],
-    links: [{ label: "Visit live site", url: "https://webmalvin.com/", hot: true }],
+    links: [
+      { label: "Visit live site", url: "https://webmalvin.com/", hot: true },
+    ],
   },
   {
     id: "ultimate-bot",
@@ -267,31 +308,81 @@ export const PROJECTS: Project[] = [
 ];
 
 export const TECH: TechGroup[] = [
-  { group: "Languages", items: ["TypeScript", "JavaScript (ES6+)", "Go", "HTML5", "CSS3"] },
-  { group: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "Responsive and RTL UI", "REST and WebSocket integration"] },
   {
-    group: "Backend",
-    items: ["Node.js", "Express", "Gin", "Fiber", "REST APIs", "WebSockets", "Webhooks", "JWT / OAuth", "Event-driven architecture", "Goroutines and channels"],
+    group: "Backend & data",
+    items: [
+      "JavaScript",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "REST APIs",
+      "MongoDB",
+    ],
   },
-  { group: "Data and messaging", items: ["MongoDB", "PostgreSQL", "Redis (Streams, Pub/Sub, caching, distributed locking)"] },
-  { group: "DevOps and monitoring", items: ["Docker", "Docker Compose", "Prometheus", "Grafana", "Git", "GitHub"] },
-  { group: "Integrations", items: ["LLM integration", "WhatsApp Business API", "Discord API (Discord.js, DiscordGo, Eris)"] },
+  {
+    group: "Frontend",
+    items: ["React", "Next.js", "HTML", "CSS", "Tailwind CSS"],
+  },
+  { group: "Beginner", items: ["Python", "Linux", "PostgreSQL"] },
 ];
 
-/** Static (non-project) apps shown on the desktop, in display order. */
 export const STATIC_APPS: Record<StaticAppId, AppMeta> = {
   about: { title: "about-me.txt", icon: "doc", width: 620, height: 560 },
-  experience: { title: "experience.log", icon: "log", width: 680, height: 600, flush: true },
+  experience: {
+    title: "experience.log",
+    icon: "log",
+    width: 680,
+    height: 600,
+    flush: true,
+  },
   tech: { title: "tech-stack.sys", icon: "sys", width: 700, height: 560 },
-  projects: { title: "C:/Projects", icon: "folder", width: 700, height: 520, flush: true },
-  contact: { title: "contact.sh", icon: "term", width: 640, height: 440, flush: true },
-  snake: { title: "snake.exe", icon: "game", width: 400, height: 540, flush: true },
-  batmobile: { title: "batmobile.exe", icon: "bat", width: 860, height: 560, flush: true },
-  cursed: { title: "DO_NOT_OPEN.txt", icon: "skull", width: 460, height: 380, flush: true },
-  cv: { title: "Ammar_Altanany_CV.pdf", icon: "pdf", width: 760, height: 620, flush: true },
+  projects: {
+    title: "C:/Projects",
+    icon: "folder",
+    width: 700,
+    height: 520,
+    flush: true,
+  },
+  contact: {
+    title: "contact.sh",
+    icon: "term",
+    width: 640,
+    height: 440,
+    flush: true,
+  },
+  snake: {
+    title: "snake.exe",
+    icon: "game",
+    width: 400,
+    height: 540,
+    flush: true,
+  },
+  batmobile: {
+    title: "batmobile.exe",
+    icon: "bat",
+    width: 860,
+    height: 560,
+    flush: true,
+  },
+  cv: {
+    title: "Ammar_CV.pdf",
+    icon: "pdf",
+    width: 760,
+    height: 620,
+    flush: true,
+  },
 };
 
-export const DESKTOP_ORDER: StaticAppId[] = ["about", "experience", "tech", "projects", "contact", "snake", "batmobile", "cv"];
+export const DESKTOP_ORDER: StaticAppId[] = [
+  "about",
+  "experience",
+  "tech",
+  "projects",
+  "contact",
+  "cv",
+  "snake",
+  "batmobile",
+];
 
 export function findProject(id: string): Project | undefined {
   return PROJECTS.find((p) => p.id === id);

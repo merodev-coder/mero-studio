@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { useTheme } from "../state/ThemeContext";
 
 const KONAMI = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
 type Mode = "confetti" | "matrix" | null;
@@ -8,7 +7,6 @@ type Mode = "confetti" | "matrix" | null;
 export default function Effects() {
   const [mode, setMode] = useState<Mode>(null);
   const ref = useRef<HTMLCanvasElement>(null);
-  const { isHalloween } = useTheme();
 
   useEffect(() => {
     let i = 0;
@@ -39,7 +37,7 @@ export default function Effects() {
     const drops = Array.from({ length: cols }, () => Math.random() * -40);
     const bits = Array.from({ length: 160 }, () => ({
       x: W / 2, y: H * 0.6, vx: (Math.random() - 0.5) * 16, vy: -Math.random() * 14 - 4,
-      c: (isHalloween ? ["🦇", "🎃", "👻", "🕷️"] : ["🎉", "✨", "🚀", "💻"])[Math.floor(Math.random() * 4)], s: 18 + Math.random() * 22,
+      c: (["🎉", "✨", "🚀", "💻"])[Math.floor(Math.random() * 4)], s: 18 + Math.random() * 22,
     }));
     const tick = (t: number) => {
       if (t > end) { setMode(null); return; }
@@ -61,7 +59,7 @@ export default function Effects() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [mode, isHalloween]);
+  }, [mode]);
 
   if (!mode) return null;
   return (

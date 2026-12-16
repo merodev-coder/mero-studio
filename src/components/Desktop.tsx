@@ -1,26 +1,23 @@
-import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { DESKTOP_ORDER, STATIC_APPS } from "../data";
 import DesktopIcon from "./DesktopIcon";
 import WindowFrame from "./WindowFrame";
 import { useWindowManager } from "../state/WindowManagerContext";
 import { renderApp } from "../apps/registry";
-import { useTheme } from "../state/ThemeContext";
-
-// Three.js is only needed for the Halloween wallpaper, so it loads on demand.
-const SceneBackground = lazy(() => import("./SceneBackground"));
-
+import Dot from "./Dot";
+import { Pause, Play, ArrowUpRight } from "lucide-react";
 export default function Desktop() {
   const { windows, openWindow, isTopWindow } = useWindowManager();
-  const { isHalloween } = useTheme();
   const desktopRef = useRef<HTMLDivElement>(null);
-  const [cursed, setCursed] = useState(false);
+  const video = useRef<HTMLVideoElement>(null);
+  const [moving, setMoving] = useState(
+    () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   useEffect(() => {
-    const on = () => setCursed(true);
-    window.addEventListener("mero:cursed", on);
-    return () => window.removeEventListener("mero:cursed", on);
-  }, []);
-
+    if (moving) video.current?.play().catch(() => setMoving(false));
+    else video.current?.pause();
+  }, [moving]);
   return (
     <main
       aria-label="Desktop"
@@ -31,36 +28,49 @@ export default function Desktop() {
       }}
       ref={desktopRef}
     >
-      <div aria-hidden="true" className="wallpaper-glow pointer-events-none absolute inset-0 z-0" />
-      {isHalloween && (
-        <Suspense fallback={null}>
-          <SceneBackground />
-        </Suspense>
-      )}
-      <div aria-hidden="true" className="wallpaper-dots pointer-events-none absolute inset-0 z-0" />
-
-      <div
-        role="list"
-        className="absolute left-2.5 right-0 top-3.5 z-[1] grid grid-flow-col content-start gap-1"
-        style={{ gridTemplateRows: "repeat(auto-fill, 104px)", gridAutoColumns: "100px", bottom: 10 }}
+      <video
+        aria-hidden="true"
+        ref={video}
+        muted
+        loop
+        playsInline
+        preload="none"
+        poster="/assets/rain.jpg"
+        src="/assets/rain.mp4"
+      />
+      <section className="identity">
+        <small>CAIRO, EG &nbsp; / &nbsp; OPEN TO REMOTE</small>
+        <h1>
+          Ammar
+          <br />
+          Altanany<span>.</span>
+        </h1>
+        <p>Full-stack software engineer</p>
+        <button onClick={() => openWindow("projects")}>
+          Selected work <ArrowUpRight size={16} />
+        </button>
+        <a href="/assets/Ammar_Altanany_CV.pdf" download>
+          Download CV ↓
+        </a>
+      </section>
+      <button
+        className="motion"
+        aria-label={moving ? "Pause wallpaper" : "Play wallpaper"}
+        onClick={() => setMoving(!moving)}
       >
+        {moving ? <Pause size={16} /> : <Play size={16} />}
+      </button>
+      <Dot moving={moving} />
+      <div role="list" className="launchers">
         {DESKTOP_ORDER.map((id) => (
-          <DesktopIcon key={id} label={STATIC_APPS[id].title} icon={STATIC_APPS[id].icon} onOpen={() => openWindow(id)} />
+          <DesktopIcon
+            key={id}
+            label={STATIC_APPS[id].title}
+            icon={STATIC_APPS[id].icon}
+            onOpen={() => openWindow(id)}
+          />
         ))}
-        {isHalloween && cursed && <DesktopIcon label={STATIC_APPS.cursed.title} icon="skull" onOpen={() => openWindow("cursed")} />}
       </div>
-
-      <aside className="pointer-events-none absolute right-3 top-3 z-0 hidden max-w-[230px] rotate-[1.5deg] rounded-lg bg-accent px-3.5 py-3 text-[13px] leading-relaxed text-accentink shadow-[0_10px_24px_rgba(0,0,0,0.25)] sm:block">
-        <strong className="font-headline block text-[20px]">{isHalloween ? "Welcome, mortal." : "Welcome."}</strong>
-        Double-click a file to open it.
-        <br />
-        {isHalloween ? "Psst: some things only appear if you wait… or type them." : "Start with about-me.txt or the Projects folder."}
-      </aside>
-      <aside className="pointer-events-none absolute bottom-3.5 right-3 z-0 max-w-[200px] rounded-lg bg-accent px-3.5 py-3 text-[13px] leading-relaxed text-accentink shadow-[0_10px_24px_rgba(0,0,0,0.25)] sm:hidden">
-        <strong className="font-headline block text-[20px]">{isHalloween ? "Welcome, mortal." : "Welcome."}</strong>
-        {isHalloween ? "Tap a file to open it. Don't look behind you." : "Tap a file to open it."}
-      </aside>
-
       <div className="pointer-events-none absolute inset-0">
         <AnimatePresence>
           {windows.map((w) => (

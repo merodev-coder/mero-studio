@@ -1,7 +1,12 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { PROFILE } from "../data";
 import { useWindowManager } from "../state/WindowManagerContext";
-import { useTheme } from "../state/ThemeContext";
 import type { AppId } from "../types";
 
 interface Line {
@@ -11,6 +16,7 @@ interface Line {
 
 const OPEN_MAP: Record<string, AppId> = {
   about: "about",
+  "ammar_cv.pdf": "cv",
   "about-me": "about",
   "about-me.txt": "about",
   experience: "experience",
@@ -23,12 +29,9 @@ const OPEN_MAP: Record<string, AppId> = {
   "cv.pdf": "cv",
   batmobile: "batmobile",
   "batmobile.exe": "batmobile",
-  "do_not_open.txt": "cursed",
   snake: "snake",
   "snake.exe": "snake",
 };
-
-const SPOOKY = ["boo", "pumpkin", "summon", "howl", "exorcise"];
 
 const FORTUNES = [
   "It works on my machine. Ship the machine.",
@@ -41,8 +44,7 @@ const FORTUNES = [
 
 export default function ContactTerminalApp() {
   const { openWindow } = useWindowManager();
-  const { isHalloween, setTheme, theme } = useTheme();
-  const prompt = isHalloween ? "guest@crypt:~$" : "guest@mero:~$";
+  const prompt = "guest@mero:~$";
   const [lines, setLines] = useState<Line[]>([]);
   const [value, setValue] = useState("");
   const [history, setHistory] = useState<string[]>([]);
@@ -63,17 +65,30 @@ export default function ContactTerminalApp() {
       </a>
     ),
     linkedin: (
-      <a href={PROFILE.linkedin} target="_blank" rel="noopener" className="text-accent underline">
+      <a
+        href={PROFILE.linkedin}
+        target="_blank"
+        rel="noopener"
+        className="text-accent underline"
+      >
         {PROFILE.linkedin}
       </a>
     ),
     github: (
-      <a href={PROFILE.github} target="_blank" rel="noopener" className="text-accent underline">
+      <a
+        href={PROFILE.github}
+        target="_blank"
+        rel="noopener"
+        className="text-accent underline"
+      >
         {PROFILE.github}
       </a>
     ),
     phone: (
-      <a href={`tel:${PROFILE.phone.replace(/\s/g, "")}`} className="text-accent underline">
+      <a
+        href={`tel:${PROFILE.phone.replace(/\s/g, "")}`}
+        className="text-accent underline"
+      >
         {PROFILE.phone}
       </a>
     ),
@@ -83,10 +98,10 @@ export default function ContactTerminalApp() {
   useEffect(() => {
     print(
       <>
-        <span className="text-ok">meroOS contact shell</span>{isHalloween && <span className="text-danger"> (haunted)</span>}
+        <span className="text-ok">meroOS contact shell</span>
         <br />
         Type <b>help</b> to see what you can do, or just run <b>contact</b>.
-      </>
+      </>,
     );
     print(
       <>
@@ -99,7 +114,7 @@ export default function ContactTerminalApp() {
         Phone &nbsp;&nbsp;{links.phone}
         <br />
         Based in {PROFILE.city}.
-      </>
+      </>,
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -115,7 +130,7 @@ export default function ContactTerminalApp() {
         <div className="flex gap-2">
           <span className="text-ok">{prompt}</span>
           <span>{trimmed}</span>
-        </div>
+        </div>,
       );
       setHistory((prev) => [...prev, trimmed]);
       setHistoryIndex(history.length + 1);
@@ -126,22 +141,7 @@ export default function ContactTerminalApp() {
     const cmd = cmdRaw.toLowerCase();
     const arg = rest.join(" ");
 
-    if (!isHalloween && SPOOKY.includes(cmd)) {
-      print(`${cmd}: command not found. Type 'help'.`);
-      return;
-    }
-
     switch (cmd) {
-      case "theme": {
-        const want = arg.toLowerCase();
-        if (want === "halloween" || want === "normal") {
-          setTheme(want);
-          print(want === "halloween" ? "Halloween theme on. 🎃" : "Normal theme on.");
-        } else {
-          print(`Current theme: ${theme}. Usage: theme halloween | theme normal`);
-        }
-        break;
-      }
       case "help":
         print(
           <>
@@ -151,24 +151,26 @@ export default function ContactTerminalApp() {
             <br />
             &nbsp;&nbsp;whoami&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;short intro
             <br />
-            &nbsp;&nbsp;ls&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list files
+            &nbsp;&nbsp;ls&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list
+            files
             <br />
             &nbsp;&nbsp;open &lt;name&gt; open a file (try: open about)
             <br />
-            &nbsp;&nbsp;cv&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;open my CV
+            &nbsp;&nbsp;cv&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;open
+            my CV
             <br />
             &nbsp;&nbsp;neofetch&nbsp;&nbsp;&nbsp;system info
             <br />
             &nbsp;&nbsp;snake&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;play a game
             <br />
-            &nbsp;&nbsp;theme&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;switch theme (theme halloween | theme normal)
             <br />
             &nbsp;&nbsp;fortune, coffee, matrix, confetti
             <br />
-            {isHalloween ? "batmobile, linkedin, and a few things I won't list…" : "batmobile, linkedin, github, email"}
+            batmobile, linkedin, github, email
             <br />
-            &nbsp;&nbsp;clear&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clear the screen
-          </>
+            &nbsp;&nbsp;clear&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clear the
+            screen
+          </>,
         );
         break;
       case "whoami":
@@ -177,7 +179,7 @@ export default function ContactTerminalApp() {
             {PROFILE.name}: {PROFILE.role}, {PROFILE.city}.
             <br />
             {PROFILE.stackLine}, with a soft spot for distributed systems.
-          </>
+          </>,
         );
         break;
       case "contact":
@@ -192,7 +194,7 @@ export default function ContactTerminalApp() {
             Phone &nbsp;&nbsp;{links.phone}
             <br />
             Based in {PROFILE.city}.
-          </>
+          </>,
         );
         break;
       case "email":
@@ -202,7 +204,6 @@ export default function ContactTerminalApp() {
         print(links.github);
         break;
       case "ls":
-        print(arg.includes("a") && isHalloween ? "about-me.txt  experience.log  tech-stack.sys  Projects/  contact.sh  snake.exe  batmobile.exe  CV.pdf  .grimoire  DO_NOT_OPEN.txt" : "about-me.txt  experience.log  tech-stack.sys  Projects/  contact.sh  snake.exe  batmobile.exe  CV.pdf");
         break;
       case "cv":
         print("Opening CV…");
@@ -225,20 +226,21 @@ export default function ContactTerminalApp() {
       case "neofetch":
         print(
           <>
-            <span className="text-accent">guest</span>@<span className="text-accent">meroOS</span>
+            <span className="text-accent">guest</span>@
+            <span className="text-accent">meroOS</span>
             <br />
-            OS &nbsp;&nbsp;&nbsp;&nbsp;meroOS 1.0 (React + Tailwind{isHalloween ? " + Three.js + dread" : ""})
+            OS &nbsp;&nbsp;&nbsp;&nbsp;meroOS 1.0 (React + Tailwind)
             <br />
             Role &nbsp;&nbsp;{PROFILE.role}
             <br />
-            Stack &nbsp;TypeScript, Next.js, Node.js, Go
+            Stack &nbsp;TypeScript, Next.js, Node.js, React
             <br />
-            Data &nbsp;&nbsp;MongoDB, PostgreSQL, Redis
+            Data &nbsp;&nbsp;MongoDB, learning PostgreSQL
             <br />
-            Now &nbsp;&nbsp;&nbsp;Full-stack at Loolify (Rookn, Kimo Store)
+            Now &nbsp;&nbsp;&nbsp;Independent studio · 6 months
             <br />
-            Before &nbsp;3 years on Probot, a Discord bot in 10M+ servers
-          </>
+            Before &nbsp;1 year at ProBot · 8 months freelance
+          </>,
         );
         break;
       case "fortune":
@@ -250,7 +252,7 @@ export default function ContactTerminalApp() {
             {"   ( (\n    ) )\n  ........\n  |      |]\n  \\      /\n   `----'"}
             <br />
             Brewing… goroutines are now 12% faster.
-          </>
+          </>,
         );
         break;
       case "matrix":
@@ -266,8 +268,7 @@ export default function ContactTerminalApp() {
         openWindow("snake");
         break;
       case "sudo":
-        print(isHalloween ? "Permission denied. Something else answered: 'you are not root here.'" : "Permission denied: you are not root here.");
-        if (isHalloween) window.dispatchEvent(new CustomEvent("mero:scare", { detail: "whisper" }));
+        print("Permission denied: you are not root here.");
         break;
       case "linkedin":
         print(links.linkedin);
@@ -276,28 +277,8 @@ export default function ContactTerminalApp() {
         print("Igniting the afterburners…");
         openWindow("batmobile");
         break;
-      case "boo":
-        print("👻 boo.");
-        window.dispatchEvent(new CustomEvent("mero:scare", { detail: "ghost" }));
-        break;
-      case "pumpkin":
-        print("🎃 it's raining pumpkins.");
-        window.dispatchEvent(new CustomEvent("mero:scare", { detail: "pumpkins" }));
-        break;
-      case "summon":
-        print("Summoning… do not turn around.");
-        window.dispatchEvent(new CustomEvent("mero:scare", { detail: "jump" }));
-        break;
-      case "howl":
-        print("🐺");
-        window.dispatchEvent(new CustomEvent("mero:scare", { detail: "howl" }));
-        break;
-      case "exorcise":
-        print("Casting out spirits… (they'll be back).");
-        window.dispatchEvent(new CustomEvent("mero:scare", { detail: "flicker" }));
-        break;
       case "cat":
-        print(arg.includes("grimoire") && isHalloween ? "Hmm: 'The password is the thing behind you.' Try: summon" : `cat: ${arg || "?"}: no such file`);
+        print(`cat: ${arg || "?"}: no such file`);
         break;
       default:
         print(`${cmd}: command not found. Type 'help'.`);

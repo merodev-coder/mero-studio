@@ -8,8 +8,7 @@ export type IconName =
   | "term"
   | "pdf"
   | "game"
-  | "bat"
-  | "skull";
+  | "bat";
 
 export type ProjectStatus = "live" | "repo" | "private";
 
@@ -66,8 +65,7 @@ export type StaticAppId =
   | "contact"
   | "cv"
   | "snake"
-  | "batmobile"
-  | "cursed";
+  | "batmobile";
 
 /** Any window id: a static app id, or "proj:<projectId>". */
 export type AppId = StaticAppId | `proj:${string}`;

@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { DESKTOP_ORDER, PROFILE, PROJECTS, STATIC_APPS } from "../data";
 import { Icon } from "../icons";
 import { useWindowManager } from "../state/WindowManagerContext";
-import { useTheme } from "../state/ThemeContext";
 import type { AppId } from "../types";
 
 interface Props {
@@ -13,7 +12,6 @@ interface Props {
 
 export default function StartMenu({ open, onClose, onRestart }: Props) {
   const { openWindow } = useWindowManager();
-  const { isHalloween } = useTheme();
 
   const handleOpen = (id: AppId) => {
     openWindow(id);
@@ -84,7 +82,7 @@ export default function StartMenu({ open, onClose, onRestart }: Props) {
               onClick={onRestart}
               className="rounded-md border border-edge px-3 py-1.5 text-xs text-muted hover:border-accent hover:text-accent"
             >
-              {isHalloween ? "Resurrect" : "Restart"}
+              Restart
             </button>
           </div>
         </motion.nav>

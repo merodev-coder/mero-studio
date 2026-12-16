@@ -1,7 +1,6 @@
 import { useState } from "react";
 import type { IconName } from "../types";
 import { Icon } from "../icons";
-import { useIsCoarsePointer } from "../hooks/useMediaQuery";
 
 interface Props {
   label: string;
@@ -11,13 +10,17 @@ interface Props {
   dark?: boolean;
 }
 
-export default function DesktopIcon({ label, icon, onOpen, dark = false }: Props) {
+export default function DesktopIcon({
+  label,
+  icon,
+  onOpen,
+  dark = false,
+}: Props) {
   const [selected, setSelected] = useState(false);
-  const isCoarse = useIsCoarsePointer();
 
   const handleClick = () => {
     setSelected(true);
-    if (isCoarse) onOpen();
+    onOpen();
   };
 
   return (
@@ -26,7 +29,7 @@ export default function DesktopIcon({ label, icon, onOpen, dark = false }: Props
       role="listitem"
       aria-label={label}
       onClick={handleClick}
-      onDoubleClick={onOpen}
+
       onBlur={() => setSelected(false)}
       className={[
         "flex h-[104px] w-[100px] flex-col items-center gap-1.5 rounded-lg border border-transparent px-1 py-2 text-center",

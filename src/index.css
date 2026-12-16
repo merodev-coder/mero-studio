@@ -2,102 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ------------------------------------------------------------------ */
-/* Themes. Colours are space-separated RGB so Tailwind opacity works.  */
-/* ------------------------------------------------------------------ */
-:root,
-:root[data-theme="halloween"] {
+:root {
   color-scheme: dark;
-  --c-ink: 6 2 10;
-  --c-deep: 25 10 38;
-  --c-win: 21 11 29;
-  --c-win2: 32 17 41;
-  --c-edge: 77 43 94;
-  --c-edge2: 58 31 74;
-  --c-title: 59 13 16;
-  --c-titleoff: 42 20 32;
-  --c-titletext: 255 232 204;
-  --c-bar: 8 3 12;
-  --c-panel: 18 9 26;
-  --c-pane: 13 7 19;
-  --c-term: 8 4 12;
-  --c-ink2: 240 220 196;
-  --c-muted: 165 139 180;
-  --c-icontext: 255 232 204;
+  --c-ink: 9 11 15;
+  --c-deep: 24 29 36;
+  --c-win: 21 24 30;
+  --c-win2: 32 36 43;
+  --c-edge: 62 66 75;
+  --c-edge2: 68 71 80;
+  --c-title: 48 51 60;
+  --c-titleoff: 32 35 43;
+  --c-titletext: 249 249 250;
+  --c-bar: 10 12 16;
+  --c-panel: 22 25 31;
+  --c-pane: 17 20 26;
+  --c-term: 12 14 18;
+  --c-ink2: 239 241 245;
+  --c-muted: 175 184 198;
+  --c-icontext: 255 255 255;
   --c-tint: 255 255 255;
-  --c-accent: 255 122 26;
-  --c-accentink: 28 9 0;
-  --c-link: 255 157 77;
-  --c-ok: 141 255 79;
-  --c-danger: 255 42 42;
-  --c-statuslive: 29 77 15;
-  --c-statusrepo: 74 29 107;
-  --c-statusprivate: 59 13 16;
-  --font-display: "Creepster", "JetBrains Mono", cursive;
-  --display-tracking: 0.025em;
-  --display-weight: 400;
-  --shadow-win: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 28px rgba(255, 122, 26, 0.28);
-  --shadow-wininactive: 0 12px 30px rgba(0, 0, 0, 0.35);
-  --glow: 0 0 12px rgba(255, 122, 26, 0.8), 0 0 28px rgba(255, 42, 42, 0.5);
-  --icon-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
-  --dots: rgba(255, 255, 255, 0.07);
-  --glow-a: rgba(255, 122, 26, 0.12);
-  --glow-b: rgba(58, 15, 46, 0.6);
+  --c-accent: 255 111 117;
+  --c-accentink: 28 7 9;
+  --c-link: 255 158 156;
+  --c-ok: 139 221 193;
+  --c-danger: 255 102 105;
+  --c-statuslive: 29 70 61;
+  --c-statusrepo: 61 53 79;
+  --c-statusprivate: 73 39 43;
+  --font-display: Georgia, serif;
+  --shadow-win: 0 25px 80px #0009;
+  --shadow-wininactive: 0 12px 40px #0006;
+  --icon-shadow: 0 1px 6px black;
 }
-
-:root[data-theme="normal"] {
-  color-scheme: light;
-  --c-ink: 236 240 247;
-  --c-deep: 221 229 243;
-  --c-win: 255 255 255;
-  --c-win2: 243 246 251;
-  --c-edge: 208 215 228;
-  --c-edge2: 51 65 85;
-  --c-title: 30 41 59;
-  --c-titleoff: 100 116 139;
-  --c-titletext: 255 255 255;
-  --c-bar: 30 41 59;
-  --c-panel: 255 255 255;
-  --c-pane: 248 250 252;
-  --c-term: 11 18 32;
-  --c-ink2: 27 34 51;
-  --c-muted: 90 100 120;
-  --c-icontext: 27 34 51;
-  --c-tint: 15 23 42;
-  --c-accent: 47 91 234;
-  --c-accentink: 255 255 255;
-  --c-link: 29 66 200;
-  --c-ok: 21 128 61;
-  --c-danger: 200 30 30;
-  --c-statuslive: 21 128 61;
-  --c-statusrepo: 51 65 160;
-  --c-statusprivate: 71 85 105;
-  --font-display: "IBM Plex Sans", system-ui, sans-serif;
-  --display-tracking: -0.015em;
-  --display-weight: 600;
-  --shadow-win: 0 18px 44px rgba(30, 41, 59, 0.22), 0 0 0 1px rgba(30, 41, 59, 0.06);
-  --shadow-wininactive: 0 8px 22px rgba(30, 41, 59, 0.12);
-  --glow: none;
-  --icon-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
-  --dots: rgba(30, 41, 59, 0.09);
-  --glow-a: rgba(47, 91, 234, 0.1);
-  --glow-b: rgba(120, 150, 220, 0.18);
-}
-
-/* Terminal and game panes stay dark in the normal theme, like a real IDE terminal. */
-:root[data-theme="normal"] .pane-dark {
-  --c-term: 11 18 32;
-  --c-win2: 30 41 59;
-  --c-edge: 71 85 105;
-  --c-ink2: 226 232 240;
-  --c-muted: 148 163 184;
-  --c-tint: 255 255 255;
-  --c-accent: 96 165 250;
-  --c-link: 147 197 253;
-  --c-ok: 74 222 128;
-  --c-danger: 248 113 113;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -122,7 +58,6 @@ body {
   color: theme("colors.accentink");
 }
 
-/* Headline face: Creepster in Halloween mode, plain IBM Plex Sans in normal mode */
 .font-headline {
   font-family: var(--font-display);
   letter-spacing: var(--display-tracking);
@@ -141,16 +76,6 @@ body {
   background: transparent;
 }
 
-.wallpaper-glow {
-  background-image: radial-gradient(1200px 700px at 78% 8%, var(--glow-a), transparent 60%),
-    radial-gradient(900px 600px at 10% 100%, var(--glow-b), transparent 65%);
-}
-.wallpaper-dots {
-  background-image: radial-gradient(var(--dots) 1px, transparent 1px);
-  background-size: 28px 28px;
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 85%);
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 85%);
-}
 .icon-label {
   text-shadow: var(--icon-shadow);
 }
@@ -170,15 +95,308 @@ body {
   }
 }
 
-/* --- haunted keyframes (only used in Halloween mode) --- */
-@keyframes flicker { 0%,18%,22%,62%,66%,100% { opacity:1 } 20%,64% { opacity:.25 } 21%,65% { opacity:.7 } }
-@keyframes drip { from { transform: translateY(-110%) } to { transform: translateY(0) } }
-@keyframes ghostfly { from { transform: translate(-20vw, 0) } 50% { transform: translate(50vw, -8vh) } to { transform: translate(120vw, 6vh) } }
-@keyframes shake { 0%,100% { transform: translate(0) } 20% { transform: translate(-6px,3px) } 40% { transform: translate(5px,-4px) } 60% { transform: translate(-4px,-3px) } 80% { transform: translate(6px,4px) } }
-@keyframes blink { 0%,90%,100% { transform: scaleY(1) } 95% { transform: scaleY(.05) } }
-@keyframes jump { 0% { transform: scale(.4); opacity:0 } 15% { opacity:1 } 100% { transform: scale(1.5); opacity:1 } }
-.animate-flicker { animation: flicker 2.4s infinite }
-.animate-shake { animation: shake .4s linear 3 }
-.haunt-glitch { animation: shake .25s linear 4; filter: hue-rotate(160deg) saturate(2) contrast(1.2) }
-.text-glow { text-shadow: var(--glow) }
-@keyframes fall { from { transform: translateY(-10vh) rotate(0) } to { transform: translateY(115vh) rotate(360deg) } }
+main > video,
+main:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+main:before {
+  content: "";
+  z-index: 1;
+  background:
+    linear-gradient(90deg, #06070be8, transparent 56%, #080b1266),
+    linear-gradient(0deg, #0405088c, transparent 55%);
+  pointer-events: none;
+}
+.identity,
+.motion,
+.launchers,
+.dot,
+.chat {
+  position: absolute;
+  z-index: 2;
+}
+.identity {
+  left: 6%;
+  top: 46%;
+  transform: translateY(-50%);
+  color: white;
+  text-shadow: 0 2px 16px #0008;
+}
+.identity small {
+  font: 11px monospace;
+  letter-spacing: 0.16em;
+}
+.identity small:before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  vertical-align: middle;
+  background: #ff6269;
+  margin-right: 12px;
+}
+.identity h1 {
+  font:
+    clamp(56px, min(8vw, 13vh), 138px)/0.91 Georgia,
+    serif;
+  letter-spacing: -0.06em;
+  margin: 24px 0;
+}
+.identity span {
+  color: #fd545e;
+}
+.identity p {
+  font-size: clamp(15px, 1.4vw, 23px);
+  color: #e1e4ec;
+}
+.identity button,
+.identity a,
+.motion,
+.dot,
+.chat > button {
+  background: #14171ebf;
+  backdrop-filter: blur(16px);
+  border: 1px solid #ffffff40;
+  border-radius: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 17px;
+  font-size: 14px;
+}
+.identity button,
+.identity a {
+  margin: 28px 8px 0 0;
+}
+.identity button {
+  background: #ad2633;
+  border-color: #dc4953;
+}
+.identity button:hover,
+.identity a:hover,
+.motion:hover,
+.dot:hover,
+.chat > button:hover {
+  background: #94212b;
+}
+.motion {
+  bottom: 22px;
+  left: 6%;
+  padding: 12px;
+}
+.launchers {
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  grid-auto-flow: column;
+  top: 5%;
+  right: 2%;
+  height: min(70%, 470px);
+}
+.launchers button {
+  height: 100%;
+  max-height: 108px;
+  justify-content: center;
+  overflow: hidden;
+}
+.launchers button > span:first-child {
+  background: linear-gradient(145deg, #353941a8, #0b0e14ce);
+  backdrop-filter: blur(14px);
+  border: 1px solid #ffffff42;
+  border-radius: 15px;
+  padding: 9px;
+}
+.symbol {
+  width: 100%;
+  height: 100%;
+}
+.launchers button:hover .symbol {
+  color: #ff9396;
+}
+.launchers button > span:last-child {
+  font: 13px/1.15 Arial;
+  text-shadow:
+    0 1px 5px #000,
+    0 1px 2px #000;
+}
+.dot,
+.chat {
+  bottom: 20px;
+  right: 3%;
+  box-shadow: 0 14px 40px #0005;
+}
+.dot {
+  font-weight: 600;
+  padding: 9px 16px 9px 9px;
+}
+.dot i,
+.chat i {
+  display: block;
+  width: 38px;
+  height: 34px;
+  background: linear-gradient(#fafafa, #9199a6);
+  border-radius: 48% 48% 42% 42%;
+  padding: 7px 4px;
+  box-shadow: 0 0 16px #f2556538;
+}
+.dot i:before,
+.chat i:before {
+  content: "";
+  display: block;
+  height: 20px;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse 2px 4px at 35% 50%, #ff7376 85%, transparent),
+    radial-gradient(ellipse 2px 4px at 65% 50%, #ff7376 85%, transparent),
+    #11151e;
+}
+.wander {
+  animation: roam 22s ease-in-out infinite;
+}
+.wander:hover,
+.wander:focus {
+  animation-play-state: paused;
+}
+@keyframes roam {
+  0%,
+  15%,
+  95%,
+  100% {
+    transform: none;
+  }
+  40%,
+  50% {
+    transform: translate(-27vw, -4vh);
+  }
+  70% {
+    transform: translate(-12vw, -1vh);
+  }
+}
+.chat {
+  width: min(350px, 94%);
+  background: #12141af5;
+  backdrop-filter: blur(20px);
+  border: 1px solid #ffffff35;
+  border-radius: 22px;
+  padding: 16px;
+  font-size: 14px;
+  max-height: 92%;
+  overflow: auto;
+  z-index: 4500;
+}
+.chat header,
+.chat form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.chat header button {
+  margin-left: auto;
+}
+.chat p {
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+.chat > button {
+  font-size: 12px;
+  padding: 5px 7px;
+  margin: 0 3px 4px 0;
+}
+.chat form {
+  margin-top: 12px;
+  background: #080a10;
+  border-radius: 12px;
+  padding: 10px;
+}
+.chat input {
+  min-width: 0;
+  flex: 1;
+  background: none;
+}
+.chat form button {
+  color: #ff8186;
+}
+@media (max-width: 800px), (max-height: 550px) {
+  .identity {
+    top: 5%;
+    left: 5%;
+    transform: none;
+  }
+  .identity h1 {
+    font-size: min(14vw, 8vh);
+    margin: 14px 0;
+  }
+  .identity small {
+    font-size: 9px;
+  }
+  .identity button,
+  .identity a {
+    font-size: 12px;
+    padding: 9px 12px;
+    margin-top: 14px;
+  }
+  .launchers {
+    top: auto;
+    bottom: 82px;
+    right: 3%;
+    left: 3%;
+    grid-template-rows: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
+    height: min(29%, 185px);
+    grid-auto-flow: row;
+  }
+  .launchers button {
+    width: 100%;
+    padding: 2px;
+    gap: 4px;
+  }
+  .launchers button > span:first-child {
+    width: 38px;
+    height: 38px;
+    padding: 7px;
+    border-radius: 12px;
+  }
+  .launchers button > span:last-child {
+    font-size: 11px;
+  }
+  .identity {
+    filter: drop-shadow(0 1px 5px #000);
+  }
+  main:before {
+    background:
+      linear-gradient(145deg, #07090dd9, transparent 55%),
+      linear-gradient(0deg, #05060af5, transparent 60%);
+  }
+}
+@media (max-height: 550px) and (min-width: 560px) {
+  .launchers {
+    left: auto;
+    top: 8%;
+    width: 43%;
+    height: 60%;
+  }
+  .identity h1 {
+    font-size: 10vh;
+  }
+}
+@media (max-height: 630px) {
+  .launchers {
+    bottom: 65px;
+  }
+  .launchers button > span:first-child {
+    height: 26px;
+    width: 26px;
+    padding: 4px;
+    border-radius: 7px;
+  }
+  .motion,
+  .dot {
+    bottom: 6px;
+  }
+  .wander {
+    animation: none;
+  }
+}

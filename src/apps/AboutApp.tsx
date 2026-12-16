@@ -1,28 +1,25 @@
 import { PROFILE, SUMMARY } from "../data";
 import { useWindowManager } from "../state/WindowManagerContext";
-import { useTheme } from "../state/ThemeContext";
 
 export default function AboutApp() {
   const { openWindow } = useWindowManager();
-  const { isHalloween } = useTheme();
 
   return (
     <div>
       <h1 className="font-headline mb-1 text-[36px] leading-tight text-accent text-glow">
-        Hi, I&apos;m Ammar{isHalloween ? <>… <span className="animate-flicker">👻</span></> : "."}
+        Hi, I&apos;m Ammar.
       </h1>
       <p className="mb-3 font-mono text-[13px] text-muted">
         {PROFILE.role} · {PROFILE.stackLine}
       </p>
       <p className="mb-3 max-w-[68ch] text-[16.5px] leading-relaxed">{SUMMARY}</p>
       <p className="mb-3 max-w-[68ch] leading-relaxed">
-        My work spans Discord platforms at scale, offline-first web apps, e-commerce storefronts, and Go services that process
-        background jobs and events under load. Open the Projects folder to see them.
+        I built Rookn, an offline-first document manager, and helped build Kimo Store, a bilingual storefront with over 5,500 products.
       </p>
 
       <div className="my-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        <Fact big="5+ years" small="Across Probot, Loolify and freelance" />
-        <Fact big="10M+ servers" small="Probot, 3 years owning its database and APIs" />
+        <Fact big="2+ years" small="Professional experience" />
+        <Fact big="1 year" small="Backend at ProBot" />
         <Fact big="34 days" small="To build and ship Rookn solo" />
         <Fact big="HITU" small="BSc Computer Science, expected 2028" />
       </div>

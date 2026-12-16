@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import { PROFILE } from "../data";
 import { useWindowManager } from "../state/WindowManagerContext";
 import { useIsMobile } from "../hooks/useMediaQuery";
-import { useTheme } from "../state/ThemeContext";
-import ThemeSwitch from "./ThemeSwitch";
 
 interface Props {
   startOpen: boolean;
@@ -14,7 +12,6 @@ export default function TaskBar({ startOpen, onToggleStart }: Props) {
   const { windows, focusWindow, minimizeWindow, isTopWindow } = useWindowManager();
   const [time, setTime] = useState(() => formatTime());
   const isMobile = useIsMobile();
-  const { isHalloween } = useTheme();
 
   useEffect(() => {
     const id = setInterval(() => setTime(formatTime()), 15000);
@@ -34,7 +31,7 @@ export default function TaskBar({ startOpen, onToggleStart }: Props) {
         className="inline-flex h-[34px] items-center gap-2 rounded-md bg-accent px-3.5 text-[13.5px] font-semibold text-accentink hover:bg-link"
       >
         <span className="h-2.5 w-2.5 rounded-[3px] bg-accentink" aria-hidden="true" />
-        {isHalloween ? "🎃 Start" : "Start"}
+        meroOS
       </button>
 
       <div className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto scroll-slim">
@@ -61,7 +58,6 @@ export default function TaskBar({ startOpen, onToggleStart }: Props) {
       </div>
 
       <div className="flex items-center gap-3 pr-1 text-[12.5px]">
-        <ThemeSwitch compact={isMobile} />
         {!isMobile && (
           <a href={PROFILE.github} target="_blank" rel="noopener" className="text-titletext hover:text-accent">
             GitHub

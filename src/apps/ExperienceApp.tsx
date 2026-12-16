@@ -1,13 +1,11 @@
 import { EDUCATION, EXPERIENCE, LANGUAGES } from "../data";
-import { useTheme } from "../state/ThemeContext";
 
 const bullet = "relative pl-[22px] before:absolute before:left-1 before:text-ok before:content-['+']";
 
 export default function ExperienceApp() {
-  const { isHalloween } = useTheme();
   return (
     <div className="min-h-full bg-pane px-6 py-5 font-mono text-[13px] leading-7 text-ink2">
-      <div className="text-muted"># work history · newest first{isHalloween ? " · ☠ dig deeper at your own risk" : ""}</div>
+      <div className="text-muted"># work history · newest first</div>
 
       {EXPERIENCE.map((job) => (
         <section key={`${job.company}-${job.period}`}>
